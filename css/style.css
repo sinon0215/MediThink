@@ -574,6 +574,36 @@ body.home-body {
 }
 
 
+/* 今日飲む薬がない場合 */
+.medi-time-box.no-medicine {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* 説明文を横並びに戻す */
+.medi-time-box.no-medicine .medi-time-label {
+    position: static;
+    margin: 0;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* メッセージを横に配置 */
+.medi-time-box.no-medicine .medi-time-display {
+    position: static;
+    transform: none;
+    width: auto;
+    flex: 1;
+    justify-content: flex-start;
+}
+
+/* 長いメッセージの文字サイズ */
+.medi-time-box.no-medicine .time-digits {
+    font-size: clamp(24px, 4vw, 48px);
+    letter-spacing: 1px;
+}
 
     /* ========================================================= */
    /* 数字探しゲーム画面用スタイル (.game-body) */
