@@ -19,13 +19,12 @@ $missCount = max(0, $missRaw);
 $isPazulResult = isset($_GET['game']) && $_GET['game'] === 'pazul';
 
 if ($isPazulResult) {
-    $fullTimeScoreSeconds = 120.0;
+    $fullTimeScoreSeconds = 10.0;
     $timeLimitSeconds = 180.0;
-    $timeScore = (int)round(
+    $timeScore = (int)floor(
         700 * max(0.0, 1.0 - max(0.0, $clearTime - $fullTimeScoreSeconds) / ($timeLimitSeconds - $fullTimeScoreSeconds))
     );
-    $freeMisses = 2;
-    $accuracyScore = max(0, 300 - (max(0, $missCount - $freeMisses) * 30));
+    $accuracyScore = max(0, 300 - ($missCount * 50));
     $score = min(1000, $timeScore + $accuracyScore);
 } else {
     // 基準タイム（7.0秒以内ならタイム減点なし）

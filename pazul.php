@@ -13,14 +13,15 @@
     include 'header_home.php';
     ?>
 
+    <div class="puzzle-timer" id="puzzle-timer" data-duration="180" role="timer" aria-label="残り時間" aria-live="off">
+        残り時間 03:00
+    </div>
+
     <div class="puzzle-notice-area">
         <div class="puzzle-help" aria-live="polite">ピースを選んで、盤面のマスをクリックしてください。</div>
     </div>
 
     <main class="pazul-main">
-        <div class="puzzle-timer" id="puzzle-timer" data-duration="180" role="timer" aria-label="残り時間" aria-live="off">
-            残り時間 03:00
-        </div>
         <div class="puzzle-stage">
             <section class="puzzle-board" aria-label="パズル盤">
                 <?php for ($row = 0; $row < 3; $row++): ?>
@@ -68,6 +69,9 @@
             </section>
 
             <div class="pazul-character" aria-label="キャラクター">
+                <div class="pazul-character-comment" id="puzzle-character-comment" aria-live="polite">
+                    ピースを並べてね
+                </div>
                 <img src="image/zilyou_zaiko.png" alt="服薬手帳を持つキャラクター">
             </div>
         </div>
@@ -75,13 +79,10 @@
     <div class="gray-bg" id="puzzle-instructions-bg" aria-hidden="true"></div>
     <section class="gray-box" id="puzzle-instructions" role="dialog" aria-modal="true" aria-labelledby="puzzle-instructions-title">
         <h2 id="puzzle-instructions-title">遊び方</h2>
-        <p>下のピースを選び、完成イメージを見ながら正しいマスをクリックしてください。</p>
-        <p>すべてのピースを3分以内に並べるとクリアです。間違えて置いた回数も記録されます。</p>
+        <p>下のピースを選び、完成イメージを見ながら、<br>正しいマスに配置してください。</p>
+        <p>すべてのピースを3分以内に並べるとクリアです。<br>間違えて置いた回数も記録されます。</p>
         <button type="button" class="gray-close-btn" id="puzzle-start">ゲーム開始</button>
     </section>
-    <div class="clear-overlay" role="status" aria-live="assertive" aria-hidden="true">
-        <div class="clear-message">クリア！</div>
-    </div>
     <script>
         const backButton = document.querySelector('.medithink-header .medithink-logout-btn');
         if (backButton) {
@@ -95,6 +96,8 @@
         const pieces = document.querySelectorAll('.piece');
         const cells = document.querySelectorAll('.puzzle-cell');
         const help = document.querySelector('.puzzle-help');
+        const board = document.querySelector('.puzzle-board');
+        const characterComment = document.getElementById('puzzle-character-comment');
         const timerButton = document.getElementById('puzzle-timer');
         const instructionsBg = document.getElementById('puzzle-instructions-bg');
         const instructions = document.getElementById('puzzle-instructions');
@@ -207,17 +210,26 @@
 
                 if (placedCount === cells.length) {
                     document.body.classList.add('puzzle-cleared');
-                    document.querySelector('.clear-overlay').setAttribute('aria-hidden', 'false');
                     window.clearInterval(timerId);
                     timerId = null;
+                    cells.forEach((item) => {
+                        item.disabled = true;
+                    });
+                    const clearTime = ((performance.now() - startTime) / 1000).toFixed(1);
                     if (timerButton) {
                         timerButton.textContent = 'クリア！';
                     }
-                    help.textContent = 'クリア！すべてのピースを正しく並べました。';
-                    const clearTime = ((performance.now() - startTime) / 1000).toFixed(1);
-                    window.setTimeout(() => {
-                        window.location.href = `game_result.php?time=${encodeURIComponent(clearTime)}&miss=${missCount}&game=pazul`;
-                    }, 1000);
+                    help.textContent = 'ゲームクリアおめでとうございます！結果は結果画面で確認できます。';
+                    if (characterComment) {
+                        characterComment.textContent = 'クリアおめでとうございます！';
+                    }
+                    if (board && !board.querySelector('.puzzle-result-link-btn')) {
+                        const resultButton = document.createElement('a');
+                        resultButton.href = `game_result.php?time=${encodeURIComponent(clearTime)}&miss=${missCount}&game=pazul`;
+                        resultButton.className = 'puzzle-result-link-btn';
+                        resultButton.textContent = '結果画面に移動';
+                        board.appendChild(resultButton);
+                    }
                     return;
                 }
 
