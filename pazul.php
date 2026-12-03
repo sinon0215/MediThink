@@ -10,6 +10,61 @@
 <body class="pazul-body">
     <?php
     $header_notice = 'パズルを並べよう！';
+    $puzzle_sets = [
+        [
+            'reference' => 'neko.webp',
+            'pieces' => [
+                'piece-01.png',
+                'piece-02.png',
+                'piece-03.png',
+                'piece-04.png',
+                'piece-05.png',
+                'piece-06.png',
+                'piece-07.png',
+                'piece-08.png',
+                'piece-09.png',
+                'piece-10.png',
+                'piece-11.png',
+                'piece-12.png',
+            ],
+        ],
+        [
+            'reference' => 'Mt.huji.webp',
+            'pieces' => [
+                'fuji01.png',
+                'fuji-02.png',
+                'fuji-03.png',
+                'fuji-04.png',
+                'fuji-05.png',
+                'fuji-06.png',
+                'fuji-07.png',
+                'fuji-08.png',
+                'fuji-09.png',
+                'fuji-10.png',
+                'fuji-11.png',
+                'fuji-12.png',
+            ],
+        ],
+        [
+            'reference' => 'inu.webp',
+            'pieces' => [
+                'inu-01.png',
+                'inu-02.png',
+                'inu-03.png',
+                'inu-04.png',
+                'inu-05.png',
+                'inu-06.png',
+                'inu-07.png',
+                'inu-08.png',
+                'inu-09.png',
+                'inu-10.png',
+                'inu-11.png',
+                'inu-12.png',
+            ],
+        ],
+    ];
+    $selected_puzzle = $puzzle_sets[array_rand($puzzle_sets)];
+    $piece_images = $selected_puzzle['pieces'];
     include 'header_home.php';
     ?>
 
@@ -35,7 +90,7 @@
             </section>
             <figure class="puzzle-reference">
                 <figcaption>完成イメージ</figcaption>
-                <img src="image/neko.webp" alt="パズルの完成イメージ">
+                <img src="image/<?= htmlspecialchars($selected_puzzle['reference'], ENT_QUOTES, 'UTF-8') ?>" alt="パズルの完成イメージ">
             </figure>
         </div>
 
@@ -43,20 +98,6 @@
 
             <section class="piece-tray" aria-label="パズルのピース">
                 <?php
-                $piece_images = [
-                    'piece-01.png',
-                    'piece-02.png',
-                    'piece-03.png',
-                    'piece-04.png',
-                    'piece-05.png',
-                    'piece-06.png',
-                    'piece-07.png',
-                    'piece-08.png',
-                    'piece-09.png',
-                    'piece-10.png',
-                    'piece-11.png',
-                    'piece-12.png',
-                ];
                 $piece_order = range(0, count($piece_images) - 1);
                 shuffle($piece_order);
                 foreach ($piece_order as $piece):

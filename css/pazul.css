@@ -190,10 +190,6 @@ body {
     pointer-events: none;
 }
 
-.puzzle-cleared .puzzle-cell > .placed-piece {
-    opacity: 0.2;
-}
-
 .puzzle-cell:nth-child(4n + 1) .puzzle-tab,
 .puzzle-cell:nth-child(4n + 3) .puzzle-tab {
     right: -13px;
