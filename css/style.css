@@ -313,6 +313,8 @@ body.home-body {
     border-radius: 8px;
     padding: 16px 20px;
     position: relative;
+    min-height: 120px;
+    box-sizing: border-box;
 }
 
 .medi-time-box::after {
@@ -326,14 +328,21 @@ body.home-body {
 }
 
 .medi-time-label {
-    font-size: 16px;
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    font-size: 20px;
     font-weight: bold;
     color: #333333;
-    display: block;
-    margin-bottom: 8px;
+    margin: 0;
 }
 
 .medi-time-display {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    transform: translateY(-50%);
     display: flex;
     align-items: baseline;
     justify-content: center;
@@ -341,14 +350,14 @@ body.home-body {
 }
 
 .time-digits {
-    font-size: 48px;
+    font-size: 60px;
     font-weight: 800;
     letter-spacing: 4px;
     color: #111111;
 }
 
 .medi-time-suffix {
-    font-size: 18px;
+    font-size: 20px;
     font-weight: bold;
 }
 
@@ -432,20 +441,17 @@ body.home-body {
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 3000px;
     max-width: 100%;
     min-width: 0;
     box-sizing: border-box;
-
     height: 110px;
     padding: 10px;
-
     background-color: #2e75b6;
     color: #ffffff;
     border: none;
     border-radius: 10px;
-    font-size: 22px;
+    font-size: 30px;
     font-weight: bold;
     text-decoration: none;
     cursor: pointer;
@@ -465,11 +471,26 @@ body.home-body {
     .main-container {
         flex-direction: column;
     }
+
     .time-digits {
-        font-size: 36px;
+        font-size: 48px;
     }
 }
 
+/* もう薬飲んだボタン */
+#already-taken-btn {
+    background-color: #438f78;
+    color: #ffffff;
+}
+
+#already-taken-btn:hover {
+    background-color: #34745f;
+}
+
+/* クリックしたとき */
+#already-taken-btn:active {
+    transform: translateY(2px);
+}
 
 
 /* ホーム画面のカレンダー */
