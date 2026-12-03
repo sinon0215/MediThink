@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", function() {
                         // 未服薬なら薬アイコンを表示
                         const img = document.createElement("img");
 
-                        img.src = "./image/tablet.png";
+                        img.src = "./image/minttablet.png";
                         img.alt = "服薬予定";
                         img.className = "medicine-icon";
 
