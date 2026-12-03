@@ -229,10 +229,8 @@ settingBtn.addEventListener("click", async function() {
         if (response.ok && result.success) {
             hasUnsavedChanges = false;
 
-            if (result.is_first_login) {
-                window.location.href = "home.php";
-                return;
-            }
+            // 設定完了ポップアップを表示
+            document.getElementById("completeModal").style.display = "flex";
 
         } else {
             alert(result.message || "保存に失敗しました。");
@@ -295,3 +293,13 @@ if (logoutBtn) {
         }
     });
 }
+
+// 設定完了ポップアップの「閉じる」
+document.getElementById("closeCompleteBtn").addEventListener("click", function() {
+    document.getElementById("completeModal").style.display = "none";
+});
+
+// 設定完了ポップアップの「ホーム画面へ」
+document.getElementById("homeCompleteBtn").addEventListener("click", function() {
+    window.location.href = "home.php";
+});

@@ -139,6 +139,20 @@
     </div>
 </div>
 
+
+<!-- 設定完了ポップアップ -->
+<div id="completeModal" class="modal">
+    <div class="modal-content">
+        <h3>設定しました！</h3>
+        <p>服薬時間の設定を保存しました。</p>
+
+        <div class="modal-buttons">
+            <button type="button" id="closeCompleteBtn">閉じる</button>
+            <button type="button" id="homeCompleteBtn">ホーム画面へ</button>
+        </div>
+    </div>
+</div>
+
     <script src="js/setting_medi.js"></script>
     <script>
     (() => {
