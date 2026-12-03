@@ -118,7 +118,9 @@ body {
     justify-content: center;
     align-items: center;
     gap: 20px;
-    margin-top: 20px;
+    width: 100%;
+    margin: 30px auto 0;
+    box-sizing: border-box;
 }
 
 .help-btn {
