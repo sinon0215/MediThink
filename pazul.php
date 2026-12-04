@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MediThink | パズル</title>
-    <link rel="stylesheet" href="css/pazul.css?v=2">
+    <link rel="stylesheet" href="css/pazul.css?v=5">
     <link rel="stylesheet" href="css/gure-ninaru.css">
 </head>
 <body class="pazul-body">
@@ -46,20 +46,20 @@
             ],
         ],
         [
-            'reference' => 'inu.webp',
+            'reference' => 'food.jpg',
             'pieces' => [
-                'inu-01.png',
-                'inu-02.png',
-                'inu-03.png',
-                'inu-04.png',
-                'inu-05.png',
-                'inu-06.png',
-                'inu-07.png',
-                'inu-08.png',
-                'inu-09.png',
-                'inu-10.png',
-                'inu-11.png',
-                'inu-12.png',
+                'food-01.png',
+                'food-02.png',
+                'food-03.png',
+                'food-04.png',
+                'food-05.png',
+                'food-06.png',
+                'food-07.png',
+                'food-08.png',
+                'food-09.png',
+                'food-10.png',
+                'food-11.png',
+                'food-12.png',
             ],
         ],
     ];
