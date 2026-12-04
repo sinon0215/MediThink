@@ -80,7 +80,7 @@
                     <footer class="footer">
 
                         <button id="settingBtn" class="setting-btn" type="button">
-                            設定する
+                            保存する
                         </button>
                         <button id="resetMedicationBtn" class="setting-btn" type="button" style="background-color: #d9534f; margin-left: 12px;">
                             服薬判定リセット
