@@ -38,6 +38,11 @@ if (isset($_SESSION['user_id'])) {
             <img src="image/small_logo.png" alt="ロゴ">
         </div>
         <a class="medithink-logout-btn" href="home.php">ホームに戻る</a>
+
+        <!-- メディア対応 -->
+         <a class="home-icon" href="home.php">
+            <img src="./image/svg/home.svg">
+         </a>
     </div>
 </header>
 <?php include_once __DIR__ . '/medication_header_notice.php'; ?>

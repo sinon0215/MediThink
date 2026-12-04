@@ -347,5 +347,20 @@ header{
         height: auto;
     }
 
+    .home-icon {
+        justify-self: start;
+        align-self: center;
+        display: inline-flex;
+        box-sizing: border-box;
+        grid-column: 1;
+        grid-row: 1;
+        align-items: center;
+    }
+
+    .home-icon img {
+        width: 40px;
+        height: auto;
+    }
+
     
 }
