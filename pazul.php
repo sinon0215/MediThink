@@ -65,7 +65,7 @@
     ];
     $selected_puzzle = $puzzle_sets[array_rand($puzzle_sets)];
     $piece_images = $selected_puzzle['pieces'];
-    include 'header_home.php';
+    include 'header.php';
     ?>
 
     <div class="puzzle-timer" id="puzzle-timer" data-duration="180" role="timer" aria-label="残り時間" aria-live="off">

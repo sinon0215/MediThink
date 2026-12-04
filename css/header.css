@@ -362,5 +362,19 @@ header{
         height: auto;
     }
 
+    .back-icon {
+        justify-self: start;
+        align-self: center;
+        display: inline-flex;
+        box-sizing: border-box;
+        grid-column: 1;
+        grid-row: 1;
+        align-items: center;
+    }
+
+    .back-icon img {
+        width: 40px;
+        height: auto;
+    }
     
 }
