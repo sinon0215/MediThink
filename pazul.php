@@ -111,9 +111,9 @@
             </section>
 
             <div class="pazul-character" aria-label="キャラクター">
-                <div class="pazul-character-comment" id="puzzle-character-comment" aria-live="polite">
+                <!-- <div class="pazul-character-comment" id="puzzle-character-comment" aria-live="polite">
                     ピースを並べてね
-                </div>
+                </div> -->
                 <img src="image/zilyou_zaiko.png" alt="服薬手帳を持つキャラクター">
             </div>
         </div>
