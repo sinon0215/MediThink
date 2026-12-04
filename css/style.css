@@ -636,8 +636,57 @@ body.home-body {
 
 /* メディア対応 */
 
+.date::after {
+    content: "日";
+}
+
 @media (max-width: 600px) {
-    .main-container{
+    .main-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
         width: 100%;
+        padding-top: 0;
+    }
+
+    /* 非表示エリア */
+    .date::after{
+        content: none;
+    }
+    .home-calendar tr.date-row th.today-column::after {
+        content: none;
+    }
+
+    /* カレンダー側 */
+    .main-content-left {
+        width: 100%;
+        height: 90%;
+        max-width: 100%;
+    }
+
+    .home-calendar{
+        height: 90%;
+    }
+
+    /* 曜日 */
+    .home-calendar thead tr:first-child th {
+        height: 10%;
+    }
+    /* 日付 */
+    .home-calendar .date {
+        height: 30%;
+    }
+
+    /* メニューボタン側 */
+    .menu-btn {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* キャラクターエリア */
+    .bottom-time-character-row{
+        height: 20%;
     }
 }
