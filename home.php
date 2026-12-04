@@ -88,6 +88,12 @@ try {
 
     <?php include 'header_logout.php'; ?>
 
+        <button type="button" id="menu-toggle" class="menu-toggle"
+                aria-label="メニューを開く" aria-expanded="false" aria-controls="main-menu">
+            <span></span><span></span><span></span>
+        </button>
+        <div id="menu-overlay" class="menu-overlay"></div>
+
     <!-- メインコンテンツ (.main-container) -->
     <main class="main-container">
         <!-- 左側メインエリア (カレンダー + 時間 + キャラクター) -->
@@ -180,7 +186,7 @@ try {
         </div>
 
         <!-- 右側メニューボタン群 (.menu-btn) -->
-        <nav class="menu-btn" aria-label="メインメニュー">
+        <nav id="main-menu" class="menu-btn" aria-label="メインメニュー">
             <a href="game_select.php" class="medium-btn">ゲームスタート</a>
             <a href="settings.php" class="medium-btn">設定</a>
             <a href="records.php" class="medium-btn">ゲーム記録</a>
@@ -218,6 +224,31 @@ try {
             sessionStorage.setItem('medi_notice_return_url', window.location.href || 'home.php');
         }
         window.location.href = btn.href || 'medi_game_start.php';
+    });
+})();
+</script>
+<script>
+(() => {
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('main-menu');
+    const overlay = document.getElementById('menu-overlay');
+    if (!toggle || !menu || !overlay) return;
+
+    const setOpen = (open) => {
+        toggle.classList.toggle('open', open);
+        menu.classList.toggle('open', open);
+        overlay.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    };
+
+    toggle.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
+    overlay.addEventListener('click', () => setOpen(false));
+    menu.addEventListener('click', (e) => {
+        if (e.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setOpen(false);
     });
 })();
 </script>
