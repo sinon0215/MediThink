@@ -454,3 +454,95 @@ body {
     background-color: #d3d3d3;
     color: #333333;
 }
+
+/* ==========================
+   タブレット対応（縦並びにする）
+========================== */
+@media (max-width: 1000px) {
+
+    .main-container-section {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 25px;
+        margin: 15px auto;
+        padding: 0 10px;
+    }
+
+    .calendar-area {
+        flex: none;
+        width: 100%;
+    }
+
+    .calendar-guide {
+        width: 100%;
+        max-width: 450px;
+        margin: 0 auto;
+        gap: 30px;
+    }
+
+    .guide-bubble {
+        min-height: auto;
+        font-size: 18px;
+    }
+
+    .character img {
+        width: 200px;
+    }
+}
+
+/* ==========================
+   スマートフォン対応
+========================== */
+@media (max-width: 600px) {
+
+    .main-container-section {
+        padding: 0 2px;
+    }
+
+    /* 曜日の列を均等にして、左の列だけ細くする */
+    .calendar thead th:first-child {
+        width: 40px;
+    }
+
+    .calendar th,
+    .calendar td {
+        height: 60px;
+        padding: 0;
+    }
+
+    .calendar thead th {
+        height: 36px;
+        font-size: 15px;
+    }
+
+    .calendar tbody th {
+        font-size: 11px;
+    }
+
+    .calendar td {
+        font-size: 12px !important;
+    }
+
+    /* 下のボタンは縦に並べる */
+    .footer {
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 20px;
+        padding: 0 15px;
+    }
+
+    .footer .setting-btn {
+        width: 100%;
+        max-width: 300px;
+        padding: 15px;
+        margin-left: 0 !important; /* PHP側のstyle指定を打ち消す */
+    }
+
+    .guide-bubble {
+        font-size: 16px;
+    }
+
+    .character img {
+        width: 140px;
+    }
+}

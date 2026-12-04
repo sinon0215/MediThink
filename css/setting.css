@@ -258,3 +258,63 @@ body {
     width: 90px;
     height: 90px;
 }
+
+/* ==========================
+   タブレット対応（縦並びにする）
+========================== */
+@media (max-width: 900px) {
+
+    body {
+        background-attachment: scroll;
+    }
+
+    .home-body .main-container-section {
+        padding: 20px;
+    }
+
+    .home-body .setting-btn {
+        flex-direction: column;
+        min-height: 60vh;
+        gap: 30px;
+    }
+
+    .home-body .setting-btns {
+        flex-direction: column;
+        width: 100%;
+        max-width: 450px;
+        gap: 30px;
+    }
+
+    /* 2つのボタンを同じ大きさにそろえる */
+    .home-body .setting-btn .password-btn,
+    .home-body .setting-btns .large-btn {
+        width: 100%;
+        height: 120px;
+        font-size: 32px;
+    }
+
+    .home-body .setting-btn .password-btn {
+        max-width: 450px;
+    }
+}
+
+/* ==========================
+   スマートフォン対応
+========================== */
+@media (max-width: 600px) {
+
+    .home-body .main-container-section {
+        padding: 12px;
+    }
+
+    .home-body .setting-btn,
+    .home-body .setting-btns {
+        gap: 20px;
+    }
+
+    .home-body .setting-btn .password-btn,
+    .home-body .setting-btns .large-btn {
+        height: 80px;
+        font-size: 22px;
+    }
+}
