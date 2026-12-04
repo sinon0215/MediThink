@@ -428,14 +428,12 @@ body.home-body {
 }
 
 .menu-btn {
-     flex: 3;
+    flex: 3;
     min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 20px;
-    justify-content: center;
-
-     transform: translateY(-65px);
+    align-self: flex-start;
 }
 
 .medium-btn {
@@ -485,45 +483,61 @@ body.home-body {
 
 
 /* ホーム画面のカレンダー */
-
 .home-calendar {
     width: 100%;
     margin: auto;
-    border-collapse: collapse;
     table-layout: fixed;
-}
-
-.home-calendar th{
-    font-size: 25px;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: #ffffff;
+    border: 4px solid #1f4e79;   /* 紺色の外枠 */
+    border-radius: 10px;         /* ボタンと同じ角丸 */
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);   /* 影だけ */
 }
 
 .home-calendar th,
 .home-calendar td {
-    border: 2px solid #009fe8;
-    height: 100px;
-    padding: 15px;
-    font-size: 24px;
+    height: 90px;
+    padding: 4px;
     text-align: center;
     vertical-align: middle;
+    border-right: 1px solid #cfe0ee;
+    border-bottom: 1px solid #cfe0ee;
 }
 
-/* 曜日 */
-.home-calendar thead th {
-    background-color: #70c2e3;
-    height: 30px;
+.home-calendar tr > :last-child { border-right: none; }
+.home-calendar tbody tr:last-child > * { border-bottom: none; }
+
+/* 曜日の行 */
+.home-calendar thead tr:first-child th {
+    height: 40px;
+    padding-top: 8px;
+    font-size: 20px;
+    background-color: #2e75b6;   /* ボタンと同じ青 */
+    color: #ffffff;
+    border-bottom: none;         /* 日付とひとまとまりにする */
+}
+
+/* 日付の行 */
+.home-calendar tr.date-row th {
+    height: 48px;
+    font-size: 28px;
+    background-color: #2e75b6;
+    color: #ffffff;
 }
 
 /* 時間帯 */
 .home-calendar tbody th {
-    background-color: #d5edf7;
-    width: 65px;
-    font-size: 30px;
+    background-color: #eaf3fa;
+    font-size: 28px;
+    white-space: nowrap;         /* 「寝る前」の改行を防ぐ */
 }
 
 /* 服薬予定のマス */
 .home-calendar td {
+    font-size: 24px;
     font-weight: bold;
-    background-color: #ffffff;
 }
 
 .home-calendar td.taken-medication {
@@ -531,30 +545,53 @@ body.home-body {
     color: #74a8d8;
 }
 
-/* 今日の曜日の服薬予定マス */
+/* 今日の列 */
 .home-calendar td.today-column {
     background-color: #fff3c4;
 }
 
-
-/* 日付の行 */
-.home-calendar .date-row th {
-    background-color: #d5edf7; 
-    height: 40px;
-    padding: 5px;
+.home-calendar thead tr th.today-column,
+.home-calendar tr.date-row th.today-column {
+    background-color: #ffd966;
+    color: #333333;
 }
 
-/* 今日の曜日 */
-.home-calendar .today-column {
-    background-color: #fff3c4;
+.home-calendar tr.date-row th.today-column::after {
+    content: "今日";
+    display: block;
+    font-size: 14px;
 }
 
-/* 今日の曜日の日付部分 */
-.home-calendar .date-row .today-column {
-    background-color: #ffe6a3;
-    font-weight: bold;
+
+/* マスの線を濃く、太く */
+.home-calendar th,
+.home-calendar td {
+    border-right-color: #6b8cae;
+    border-bottom-color: #6b8cae;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
 }
 
+/* 時間帯の列を少し濃く */
+.home-calendar tbody th {
+    background-color: #d6e8f7;
+    color: #12304d;
+}
+
+/* 今日の列を目立たせる */
+.home-calendar td.today-column {
+    background-color: #ffeb99;
+}
+
+/* 曜日と日付の間の横線 */
+.home-calendar thead tr:first-child th {
+    border-bottom: 2px solid #cfe3f5;
+}
+
+/* 今日の列は黄色に合う線の色にする */
+.home-calendar thead tr:first-child th.today-column {
+    border-bottom-color: #8a6d1d;
+}
 
 .medicine-icon {
     width: 50px;
