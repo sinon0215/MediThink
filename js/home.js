@@ -84,7 +84,8 @@ document.addEventListener("DOMContentLoaded", function() {
         date.setDate(monday.getDate() + i);
 
         const cell = document.createElement("th");
-        cell.textContent = date.getDate() + "日";
+        cell.textContent = date.getDate();
+        cell.classList.add("date");
 
         dateRow.appendChild(cell);
     }
