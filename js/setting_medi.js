@@ -37,7 +37,6 @@ function checkTimeOrder(cell, selectedTime) {
     const row = Math.floor(Array.from(cells).indexOf(cell) / 7);
     const column = Array.from(cells).indexOf(cell) % 7;
 
-    const timings = ["morning", "lunch", "evening", "bedtime"];
 
     const currentTime = selectedTime.split(":").map(Number);
     const currentMinutes = currentTime[0] * 60 + currentTime[1];
@@ -191,12 +190,8 @@ modal.addEventListener("click", function(event) {
 });
 
 // 「設定する」ボタン（そのまま save_schedule.php に保存）
+// 「設定する」ボタン（そのまま save_schedule.php に保存）
 settingBtn.addEventListener("click", async function() {
-
-    // 設定内容の確認
-    if (!confirm("この内容で設定しますか？")) {
-        return;
-    }
 
     const schedules = [];
 
@@ -209,6 +204,17 @@ settingBtn.addEventListener("click", async function() {
             });
         }
     });
+
+    // 0件なら保存しない
+    if (schedules.length === 0) {
+        alert("お薬の時間を設定してね！");
+        return;
+    }
+
+    // 設定内容の確認
+    if (!confirm("この内容で設定しますか？")) {
+        return;
+    }
 
     settingBtn.disabled = true;
 
