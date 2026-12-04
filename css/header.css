@@ -316,6 +316,12 @@ header{
 .logout-icon {
     display: none;
 }
+.home-icon {
+    display: none;
+}
+.back-icon {
+    display: none;
+}
 
 @media (max-width: 600px) {
     header{
