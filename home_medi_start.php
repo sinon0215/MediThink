@@ -70,6 +70,9 @@ try {
 } catch (PDOException $e) {
     $next_time = "DBエラー";
 }
+
+$games = ['game_suuzisagashi.php', 'pazul.php'];
+$random_game = $games[random_int(0, count($games) - 1)];
 ?>
 <!DOCTYPE html>
 <html lang="ja">
@@ -86,7 +89,7 @@ try {
 
     <!-- メインコンテンツ (.main-container) -->
     <main class="main-container">
-        <a href="game_suuzisagashi.php" class="medium-btn start-button">スタート</a>
+        <a href="<?= htmlspecialchars($random_game, ENT_QUOTES, 'UTF-8') ?>" class="medium-btn start-button">スタート</a>
     </main>
 
 </body>

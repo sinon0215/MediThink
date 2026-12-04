@@ -11,7 +11,7 @@ shuffle($numbers);
     <title>数字探しゲーム | MediThink</title>
     <link rel="stylesheet" href="css/style.css?v=2">
     <link rel="stylesheet" href="css/header.css?v=2">
-    <link rel="stylesheet" href="css/game_suuzisagashi.css?v=3">
+    <link rel="stylesheet" href="css/game_suuzisagashi.css?v=4">
 
     <!-- グレーにするためのコードです -->
     <link rel="stylesheet" href="css/gure-ninaru.css">
@@ -202,6 +202,7 @@ shuffle($numbers);
                         if (currentIndex >= targetOrder.length) {
                             // 全クリア
                             isFinished = true;
+                            document.body.classList.add('game-cleared');
                             const clearSec = stopTimer();
 
                             if (noticeBox) {

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MediThink | パズル</title>
-    <link rel="stylesheet" href="css/pazul.css?v=5">
+    <link rel="stylesheet" href="css/pazul.css?v=18">
     <link rel="stylesheet" href="css/gure-ninaru.css">
 </head>
 <body class="pazul-body">
@@ -68,8 +68,9 @@
     include 'header.php';
     ?>
 
-    <div class="puzzle-timer" id="puzzle-timer" data-duration="180" role="timer" aria-label="残り時間" aria-live="off">
-        残り時間 03:00
+    <div class="puzzle-timer" id="puzzle-timer" data-duration="180" role="timer" aria-label="残り時間と完成までのタイム" aria-live="off">
+        <span id="puzzle-remaining-time">残り時間 03:00</span>
+        <span class="puzzle-clear-time" id="puzzle-clear-time" hidden></span>
     </div>
 
     <div class="puzzle-notice-area">
@@ -140,6 +141,8 @@
         const board = document.querySelector('.puzzle-board');
         const characterComment = document.getElementById('puzzle-character-comment');
         const timerButton = document.getElementById('puzzle-timer');
+        const remainingTimeDisplay = document.getElementById('puzzle-remaining-time');
+        const clearTimeDisplay = document.getElementById('puzzle-clear-time');
         const instructionsBg = document.getElementById('puzzle-instructions-bg');
         const instructions = document.getElementById('puzzle-instructions');
         const startButton = document.getElementById('puzzle-start');
@@ -158,12 +161,11 @@
         };
 
         const updateTimer = () => {
-            if (!timerButton) {
+            if (!timerButton || !remainingTimeDisplay) {
                 return;
             }
 
-            timerButton.textContent = `残り時間 ${formatTime(remainingSeconds)}`;
-            timerButton.classList.toggle('is-warning', remainingSeconds <= 30);
+            remainingTimeDisplay.textContent = `残り時間 ${formatTime(remainingSeconds)}`;
         };
 
         const finishTimer = () => {
@@ -178,8 +180,8 @@
             cells.forEach((cell) => {
                 cell.disabled = true;
             });
-            if (timerButton) {
-                timerButton.textContent = '時間切れ';
+            if (remainingTimeDisplay) {
+                remainingTimeDisplay.textContent = '時間切れ';
             }
             help.textContent = '時間切れです。ページを再読み込みしてもう一度挑戦してください。';
         };
@@ -257,10 +259,17 @@
                         item.disabled = true;
                     });
                     const clearTime = ((performance.now() - startTime) / 1000).toFixed(1);
-                    if (timerButton) {
-                        timerButton.textContent = 'クリア！';
+                    if (remainingTimeDisplay) {
+                        remainingTimeDisplay.hidden = true;
                     }
-                    help.textContent = 'ゲームクリアおめでとうございます！結果は結果画面で確認できます。';
+                    if (clearTimeDisplay) {
+                        clearTimeDisplay.textContent = `タイム ${clearTime}秒`;
+                        clearTimeDisplay.hidden = false;
+                    }
+                    if (timerButton) {
+                        timerButton.setAttribute('aria-label', 'タイム');
+                    }
+                    help.textContent = `ゲームクリアおめでとうございます！（記録：${clearTime}秒/お手つき：${missCount}回）`;
                     if (characterComment) {
                         characterComment.textContent = 'クリアおめでとうございます！';
                     }
