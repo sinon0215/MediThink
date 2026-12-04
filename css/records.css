@@ -22,7 +22,11 @@ body {
 /* タイトル */
 .records-container h1 {
     font-size: 32px;
+}
+
+h1{
     margin-bottom: 10px;
+    margin-top: 0;
 }
 
 .description {
@@ -127,5 +131,9 @@ body {
 
     .chart-container {
         height: 280px;
+    }
+
+    .records-container {
+        margin-top: 0;
     }
 }

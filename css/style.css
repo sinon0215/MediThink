@@ -952,9 +952,18 @@ body.home-body {
     .home-body .menu-btn {
         padding-top: 90px;
     }
+<<<<<<< HEAD
 }
 /* Edgeが自動で出す目のマークを消す */
 .form-input::-ms-reveal,
 .form-input::-ms-clear {
     display: none;
+=======
+
+    
+    .info {
+        flex: none;
+        height: 30vh;
+    }
+>>>>>>> 79807e6 (幅更新)
 }

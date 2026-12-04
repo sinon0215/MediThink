@@ -60,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <!-- 左側：ブランド・タイトルエリア（ログイン画面と完全に統一） -->
         <section class="info flex-fill" aria-label="MediThink パスワード再設定画面">
             <div class="logo" aria-label="MediThink">
-                <img src="./image/logo.png" height="350px">
+                <img src="./image/logo.png">
             </div>
             <h1 class="title-label">パスワード再設定画面</h1>
         </section>
