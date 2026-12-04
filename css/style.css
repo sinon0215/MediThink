@@ -953,3 +953,8 @@ body.home-body {
         padding-top: 90px;
     }
 }
+/* Edgeが自動で出す目のマークを消す */
+.form-input::-ms-reveal,
+.form-input::-ms-clear {
+    display: none;
+}

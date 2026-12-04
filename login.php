@@ -11,6 +11,8 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 }
 $email = '';
 $error = '';
+$message = $_SESSION['flash_message'] ?? '';
+unset($_SESSION['flash_message']);
 
 if(isset($_SESSION['user_id'] )){
     header('Location: home.php');
@@ -93,6 +95,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <section class="container flex-fill">
             <form class="login-form" action="login.php" method="post">
+                <?php if ($message !== ''): ?>
+                    <p role="status"><?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?></p>
+                <?php endif; ?>
                 <div class="form-group">
                     <label class="form-input-label" for="email">メールアドレス</label>
                     <input
