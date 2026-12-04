@@ -158,7 +158,9 @@ try {
             <div class="bottom-time-character-row">
                 <!-- 次の薬の時間 (.medi-time-box) -->
                 <div class="medi-time-box <?= ($next_time === "今日飲む薬はありません") ? 'no-medicine' : '' ?>">
-                    <span class="medi-time-label">次の薬の時間は</span>
+                    <?php if ($next_time !== "今日飲む薬はありません"): ?>
+                        <span class="medi-time-label">次の薬の時間は</span>
+                    <?php endif; ?>
 
                     <div class="medi-time-display">
                         <span class="time-digits"><?= htmlspecialchars($next_time, ENT_QUOTES, 'UTF-8') ?></span>

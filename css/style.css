@@ -570,7 +570,8 @@ body.home-body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 15px;
+    text-align: center;
+    gap: 0;
 }
 
 /* 説明文を横並びに戻す */
@@ -585,9 +586,9 @@ body.home-body {
 .medi-time-box.no-medicine .medi-time-display {
     position: static;
     transform: none;
-    width: auto;
-    flex: 1;
-    justify-content: flex-start;
+    width: 100%;
+    flex: none;
+    justify-content: center;
 }
 
 /* 長いメッセージの文字サイズ */
