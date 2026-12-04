@@ -5,7 +5,7 @@
         <div class="medithink-logo">
             <img src="image/small_logo.png"  alt="ロゴ">
         </div>
-        <a class="medithink-logout-btn" href="logout.php">戻る</a>
+        <a class="medithink-logout-btn" href="javascript:history.back()">戻る</a>
 
         <a class="back-icon" id="header-button" href="javascript:history.back()">
             <img src="./image/svg/arrow_back.svg">
@@ -17,8 +17,6 @@
 
     const Path = location.pathname;
     const getPath = Path.split('/MediThink/').slice(1).join('/');
-
-    const headerButton = document.getElementById('header-button');
 
     console.log('現在のURL:', Path);
     console.log('取得したパス:', getPath);
