@@ -163,6 +163,10 @@ header{
     }
 } */
 
+.logout-icon {
+    display: none;
+}
+
 @media (max-width: 600px) {
     header{
         width: 100%;
@@ -171,5 +175,10 @@ header{
         display: block;
         margin: 0 auto;
         width: 50%;
+    }
+
+    /* ボタン非表示 */
+    .medithink-logout-btn{
+        display: none;
     }
 }
