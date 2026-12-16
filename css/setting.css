@@ -416,21 +416,21 @@ body {
     letter-spacing: 2px;
     border: none;
     border-radius: 10px;
-    background: linear-gradient(135deg, #3b82c4, #245d92);
+    background-color: #2e75b6;
     color: #ffffff;
-    box-shadow: 0 4px 0 #1d4d78, 0 6px 12px rgba(0, 0, 0, .14);
-    transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+    box-shadow: none;
+    transition: background-color 0.2s;
 }
 
 .notice-save-btn:hover {
-    filter: brightness(1.08);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 0 #1d4d78, 0 9px 16px rgba(0, 0, 0, .16);
+    background-color: #245d92;
+    transform: none;
+    box-shadow: none;
 }
 
 .notice-save-btn:active {
-    transform: translateY(2px);
-    box-shadow: 0 2px 0 #1d4d78, 0 3px 7px rgba(0, 0, 0, .12);
+    transform: none;
+    box-shadow: none;
 }
 
 .notice-save-btn:focus-visible {
