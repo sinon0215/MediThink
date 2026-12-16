@@ -105,11 +105,25 @@ foreach ($data['schedules'] as $schedule) {
         exit;
     }
 
+    if (
+        ($meal_relation !== null &&
+            !in_array($meal_relation, ['before', 'between', 'after'], true)) ||
+        ($timing === 'bedtime' && $meal_relation !== null)
+    ) {
+        http_response_code(400);
+        echo json_encode([
+            'success' => false,
+            'message' => '食事との関係が不正です。'
+        ]);
+        exit;
+    }
+
     $seen[$key] = true;
     $valid_schedules[] = [
         'day' => $day,
         'timing' => $timing,
-        'time' => $time
+        'time' => $time,
+        'meal_relation' => $meal_relation
     ];
 }
 
@@ -140,8 +154,8 @@ try {
     // 新しい設定を登録
     $insert = $pdo->prepare(
     "INSERT INTO medication_schedules
-    (user_id, day_of_week, medication_timing, scheduled_time)
-    VALUES (?, ?, ?, ?)"
+    (user_id, day_of_week, medication_timing, scheduled_time, meal_relation)
+    VALUES (?, ?, ?, ?, ?)"
     );
 
     foreach ($valid_schedules as $schedule) {
@@ -149,7 +163,8 @@ try {
             $user_id,
             $schedule['day'],
             $schedule['timing'],
-            $schedule['time']
+            $schedule['time'],
+            $schedule['meal_relation']
         ]);
     }
 
