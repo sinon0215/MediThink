@@ -143,8 +143,8 @@ if (!in_array($recordToken, $_SESSION['saved_game_tokens'], true)) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ゲーム結果 - MediThink</title>
-    <link rel="stylesheet" href="css/header.css">
-    <link rel="stylesheet" href="css/game_result.css">
+    <link rel="stylesheet" href="common/css/header.css">
+    <link rel="stylesheet" href="common/css/game_result.css">
 </head>
 <body class="result-body">
 

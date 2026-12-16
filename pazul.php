@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MediThink | パズル</title>
-    <link rel="stylesheet" href="css/pazul.css?v=18">
-    <link rel="stylesheet" href="css/gure-ninaru.css">
+    <link rel="stylesheet" href="common/css/pazul.css?v=18">
+    <link rel="stylesheet" href="common/css/gure-ninaru.css">
 </head>
 <body class="pazul-body">
     <?php

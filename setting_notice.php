@@ -16,7 +16,7 @@ $settings_user_key = json_encode((string)$_SESSION['user_id'], JSON_UNESCAPED_UN
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MediThink | 通知設定</title>
-    <link rel="stylesheet" href="./css/setting.css">
+    <link rel="stylesheet" href="./common/common/css/setting.css">
 </head>
 <body class="home-body">
     <?php include 'header_home.php'; ?>

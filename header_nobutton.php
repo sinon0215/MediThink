@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="./css/header.css">
+<link rel="stylesheet" href="./common/common/css/header.css">
 
 <header class="medithink-header">
     <div class="medithink-logo-area">
