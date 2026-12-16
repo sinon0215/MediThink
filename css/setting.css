@@ -405,3 +405,44 @@ body {
         font-size: 18px;
     }
 }
+
+
+/* 通知設定の保存ボタン */
+.notice-save-btn {
+    width: 220px;
+    height: 60px;
+    margin: 8px auto 18px;
+    font-size: 24px;
+    letter-spacing: 2px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #3b82c4, #245d92);
+    color: #ffffff;
+    box-shadow: 0 4px 0 #1d4d78, 0 6px 12px rgba(0, 0, 0, .14);
+    transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+
+.notice-save-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #1d4d78, 0 9px 16px rgba(0, 0, 0, .16);
+}
+
+.notice-save-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #1d4d78, 0 3px 7px rgba(0, 0, 0, .12);
+}
+
+.notice-save-btn:focus-visible {
+    outline: 3px solid #8bbbe8;
+    outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+    .notice-save-btn {
+        width: 100%;
+        max-width: 280px;
+        height: 54px;
+        font-size: 20px;
+    }
+}
