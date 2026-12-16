@@ -129,22 +129,33 @@ if ($notice_user_id) {
     document.addEventListener('pointerdown', unlockNoticeAudio, { once: true });
     document.addEventListener('keydown', unlockNoticeAudio, { once: true });
 
+    // ベルのような金属音を複数の倍音で合成して3回鳴らす
     function playNoticeSound() {
         if (!getNoticeSettings().sound || !noticeAudioContext || noticeAudioContext.state !== 'running') return;
         try {
-            [0, 0.35, 0.7].forEach((offset) => {
-                const oscillator = noticeAudioContext.createOscillator();
-                const gain = noticeAudioContext.createGain();
+            [0, 0.55, 1.1].forEach((offset) => {
                 const startAt = noticeAudioContext.currentTime + offset;
-                oscillator.type = 'sine';
-                oscillator.frequency.value = 880;
-                gain.gain.setValueAtTime(0.0001, startAt);
-                gain.gain.exponentialRampToValueAtTime(0.18, startAt + 0.02);
-                gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.22);
-                oscillator.connect(gain);
-                gain.connect(noticeAudioContext.destination);
-                oscillator.start(startAt);
-                oscillator.stop(startAt + 0.23);
+                const partials = [
+                    { frequency: 880, volume: 0.16 },
+                    { frequency: 2112, volume: 0.07 },
+                    { frequency: 2816, volume: 0.04 }
+                ];
+
+                partials.forEach((partial) => {
+                    const oscillator = noticeAudioContext.createOscillator();
+                    const gain = noticeAudioContext.createGain();
+                    oscillator.type = 'sine';
+                    oscillator.frequency.setValueAtTime(partial.frequency, startAt);
+
+                    gain.gain.setValueAtTime(0.0001, startAt);
+                    gain.gain.exponentialRampToValueAtTime(partial.volume, startAt + 0.012);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.65);
+
+                    oscillator.connect(gain);
+                    gain.connect(noticeAudioContext.destination);
+                    oscillator.start(startAt);
+                    oscillator.stop(startAt + 0.66);
+                });
             });
         } catch (error) {
             console.warn('通知音を再生できませんでした。', error);
