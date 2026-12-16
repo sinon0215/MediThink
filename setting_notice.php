@@ -65,7 +65,45 @@ $settings_user_key = json_encode((string)$_SESSION['user_id'], JSON_UNESCAPED_UN
         soundToggle.checked = settings.sound;
         vibrationToggle.checked = settings.vibration;
 
+        // 「設定」ボタンのクリック操作中に音声コンテキストを有効化する
+        // Chromeの自動再生制限に対して、ユーザー操作を音声再生の許可につなげる
+        function unlockNoticeAudio() {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+
+            try {
+                const audioContext = new AudioContextClass();
+                const unlock = () => {
+                    if (audioContext.state === 'suspended') {
+                        audioContext.resume().catch((error) => {
+                            console.warn('音声を有効化できませんでした。', error);
+                        });
+                    }
+
+                    // 無音の短い音声を再生して、クリック操作中に音声出力を初期化する
+                    const buffer = audioContext.createBuffer(1, 1, audioContext.sampleRate);
+                    const source = audioContext.createBufferSource();
+                    source.buffer = buffer;
+                    source.connect(audioContext.destination);
+                    source.start();
+                };
+
+                if (audioContext.state === 'suspended') {
+                    audioContext.resume().then(unlock).catch((error) => {
+                        console.warn('音声を有効化できませんでした。', error);
+                    });
+                } else {
+                    unlock();
+                }
+            } catch (error) {
+                console.warn('音声を初期化できませんでした。', error);
+            }
+        }
+
         function saveSettings() {
+            // 保存ボタンを押したユーザー操作を音声の有効化に利用する
+            unlockNoticeAudio();
+
             settings = {
                 sound: soundToggle.checked,
                 vibration: vibrationToggle.checked
