@@ -52,7 +52,7 @@ try {
 
     // ログイン中のユーザーの設定を取得
     $stmt = $pdo->prepare(
-        "SELECT day_of_week, medication_timing, scheduled_time
+        "SELECT day_of_week, medication_timing, scheduled_time, meal_relation
         FROM medication_schedules
         WHERE user_id = ?
         ORDER BY day_of_week, medication_timing"
