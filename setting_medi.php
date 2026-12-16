@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MediThink | 時間編集</title>
-    <link rel="stylesheet" href="./common/common/css/setting_medi.css">
+    <link rel="stylesheet" href="./css/setting_medi.css">
 </head>
 <body class="">
      <?php include 'header.php'; ?>

@@ -31,7 +31,7 @@ if (isset($_SESSION['user_id'])) {
 }
 ?>
 
-<link rel="stylesheet" href="./common/common/css/header.css">
+<link rel="stylesheet" href="./css/header.css">
 
 <header class="medithink-header">
     <div class="medithink-logo-area">

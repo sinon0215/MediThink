@@ -77,7 +77,7 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MediThink | ゲーム選択</title>
-    <link rel="stylesheet" href="./common/common/css/game_start.css">
+    <link rel="stylesheet" href="./css/game_start.css">
 </head>
 <body class="home-body">
 

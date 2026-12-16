@@ -103,9 +103,9 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MediThink | 通知時間編集画面</title>
-    <link rel="stylesheet" href="./common/common/css/style.css">
-    <link rel="stylesheet" href="./common/common/css/header.css">
-    <link rel="stylesheet" href="./common/common/css/setting.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/header.css">
+    <link rel="stylesheet" href="./css/setting.css">
     <style>
         body.login-body {
             display: flex;

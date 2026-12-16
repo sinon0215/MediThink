@@ -9,12 +9,12 @@ shuffle($numbers);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>数字探しゲーム | MediThink</title>
-    <link rel="stylesheet" href="common/css/style.css?v=2">
-    <link rel="stylesheet" href="common/css/header.css?v=2">
-    <link rel="stylesheet" href="common/css/game_suuzisagashi.css?v=4">
+    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/header.css?v=2">
+    <link rel="stylesheet" href="css/game_suuzisagashi.css?v=4">
 
     <!-- グレーにするためのコードです -->
-    <link rel="stylesheet" href="common/css/gure-ninaru.css">
+    <link rel="stylesheet" href="css/gure-ninaru.css">
 </head>
 
 <body class="game-body">

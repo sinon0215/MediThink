@@ -95,7 +95,7 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MediThink | ゲーム履歴</title>
-    <link rel="stylesheet" href="./common/common/css/records.css">
+    <link rel="stylesheet" href="./css/records.css">
 </head>
 <body>
     <?php include 'header_home.php'; ?>
