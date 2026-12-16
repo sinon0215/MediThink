@@ -36,19 +36,29 @@ $settings_user_key = json_encode((string)$_SESSION['user_id'], JSON_UNESCAPED_UN
                 <input class="notice-setting-switch" type="checkbox" id="noticeVibrationEnabled" checked>
             </div>
 
-            <p class="notice-setting-status" id="noticeSettingStatus" role="status" aria-live="polite"></p>
             <button type="button" class="large-btn notice-save-btn" id="saveNoticeSettings">設定</button>
             <a href="settings.php" class="large-btn notice-back-btn">設定画面に戻る</a>
         </section>
     </main>
+
+    <!-- 設定完了ポップアップ（時間設定画面と同じデザイン・操作） -->
+    <div id="noticeCompleteModal" class="notice-complete-modal" role="dialog" aria-modal="true" aria-labelledby="noticeCompleteTitle">
+        <div class="notice-complete-content">
+            <h3 id="noticeCompleteTitle">設定しました！</h3>
+            <p>通知設定を保存しました。</p>
+            <div class="notice-complete-buttons">
+                <button type="button" id="closeNoticeCompleteBtn">閉じる</button>
+                <button type="button" id="homeNoticeCompleteBtn">ホーム画面へ</button>
+            </div>
+        </div>
+    </div>
 
     <script>
     (() => {
         const storageKey = 'medi_notice_settings_' + <?= $settings_user_key ?>;
         const soundToggle = document.getElementById('noticeSoundEnabled');
         const vibrationToggle = document.getElementById('noticeVibrationEnabled');
-        const statusText = document.getElementById('noticeSettingStatus');
-        const savedMessageKey = 'medi_notice_settings_saved';
+        const completeModal = document.getElementById('noticeCompleteModal');
 
         let settings = { sound: true, vibration: true };
 
@@ -60,18 +70,11 @@ $settings_user_key = json_encode((string)$_SESSION['user_id'], JSON_UNESCAPED_UN
                 if (typeof parsed.vibration === 'boolean') settings.vibration = parsed.vibration;
             }
         } catch (error) {
-            statusText.textContent = '設定を読み込めませんでした。ブラウザの保存設定を確認してください。';
+            console.warn('通知設定を読み込めませんでした。', error);
         }
 
         soundToggle.checked = settings.sound;
         vibrationToggle.checked = settings.vibration;
-
-        // 保存後に同じ画面を再読み込みし、時間設定画面と同じ形式で完了を表示
-        if (sessionStorage.getItem(savedMessageKey) === '1') {
-            statusText.textContent = '通知設定を更新しました！';
-            statusText.classList.add('notice-setting-success');
-            sessionStorage.removeItem(savedMessageKey);
-        }
 
         // 「設定」ボタンのクリック操作中に音声コンテキストを有効化する
         // Chromeの自動再生制限に対して、ユーザー操作を音声再生の許可につなげる
@@ -119,14 +122,25 @@ $settings_user_key = json_encode((string)$_SESSION['user_id'], JSON_UNESCAPED_UN
 
             try {
                 localStorage.setItem(storageKey, JSON.stringify(settings));
-                sessionStorage.setItem(savedMessageKey, '1');
-                window.location.reload();
+                completeModal.style.display = 'flex';
             } catch (error) {
-                statusText.textContent = '保存できませんでした。ブラウザの保存設定を確認してください。';
+                alert('保存できませんでした。ブラウザの保存設定を確認してください。');
             }
         }
 
         document.getElementById('saveNoticeSettings').addEventListener('click', saveSettings);
+
+        document.getElementById('closeNoticeCompleteBtn').addEventListener('click', () => {
+            completeModal.style.display = 'none';
+        });
+
+        document.getElementById('homeNoticeCompleteBtn').addEventListener('click', () => {
+            window.location.href = 'home.php';
+        });
+
+        completeModal.addEventListener('click', (event) => {
+            if (event.target === completeModal) completeModal.style.display = 'none';
+        });
     })();
     </script>
 </body>
