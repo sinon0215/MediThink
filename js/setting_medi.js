@@ -180,7 +180,13 @@ document.getElementById("saveBtn").addEventListener("click", function() {
         }
 
         selectedCell.dataset.time = selectedTime;
-        selectedCell.textContent = selectedTime;
+        const mealRelationSelect = document.getElementById("mealRelationSelect");
+        if (selectedCell.dataset.timing !== "bedtime" && mealRelationSelect.value) {
+            selectedCell.dataset.mealRelation = mealRelationSelect.value;
+        } else {
+            delete selectedCell.dataset.mealRelation;
+        }
+        renderScheduleCell(selectedCell);
 
         hasUnsavedChanges = true;
     }
@@ -193,6 +199,7 @@ document.getElementById("deleteBtn").addEventListener("click", function() {
     if (selectedCell) {
         selectedCell.textContent = "";
         delete selectedCell.dataset.time;
+        delete selectedCell.dataset.mealRelation;
 
         hasUnsavedChanges = true;
     }
