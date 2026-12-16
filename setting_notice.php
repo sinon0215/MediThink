@@ -37,7 +37,6 @@ $settings_user_key = json_encode((string)$_SESSION['user_id'], JSON_UNESCAPED_UN
             </div>
 
             <button type="button" class="large-btn notice-save-btn" id="saveNoticeSettings">設定</button>
-            <a href="settings.php" class="large-btn notice-back-btn">設定画面に戻る</a>
         </section>
     </main>
 
