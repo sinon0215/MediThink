@@ -231,7 +231,10 @@ settingBtn.addEventListener("click", async function() {
             schedules.push({
                 day_of_week: Number(cell.dataset.day),
                 medication_timing: cell.dataset.timing,
-                scheduled_time: cell.dataset.time
+                scheduled_time: cell.dataset.time,
+                meal_relation: cell.dataset.timing === "bedtime"
+                    ? null
+                    : (cell.dataset.mealRelation || null)
             });
         }
     });
@@ -303,6 +306,11 @@ async function loadSchedules() {
 
                 if (cell && schedule.scheduled_time) {
                     cell.dataset.time = String(schedule.scheduled_time).substring(0, 5);
+                    if (schedule.meal_relation) {
+                        cell.dataset.mealRelation = schedule.meal_relation;
+                    } else {
+                        delete cell.dataset.mealRelation;
+                    }
                     renderScheduleCell(cell);
                 }
             });
