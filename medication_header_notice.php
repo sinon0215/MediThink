@@ -94,6 +94,70 @@ if ($notice_user_id) {
     window.__mediHeaderNoticeInitialized = true;
 
     const schedules = <?= json_encode($notice_schedules, JSON_UNESCAPED_UNICODE) ?>;
+
+    const settingsStorageKey = 'medi_notice_settings_' + <?= json_encode((string)($notice_user_id ?? ''), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+
+    // 通知設定を読み込む（未設定の場合は従来どおり両方ON）
+    function getNoticeSettings() {
+        const settings = { sound: true, vibration: true };
+        try {
+            const saved = JSON.parse(localStorage.getItem(settingsStorageKey) || 'null');
+            if (saved && typeof saved === 'object') {
+                if (typeof saved.sound === 'boolean') settings.sound = saved.sound;
+                if (typeof saved.vibration === 'boolean') settings.vibration = saved.vibration;
+            }
+        } catch (error) {
+            console.warn('通知設定を読み込めませんでした。', error);
+        }
+        return settings;
+    }
+
+    // 最初のユーザー操作で音声を利用可能にする（ブラウザの自動再生制限対策）
+    let noticeAudioContext = null;
+    function unlockNoticeAudio() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        try {
+            if (!noticeAudioContext) noticeAudioContext = new AudioContextClass();
+            if (noticeAudioContext.state === 'suspended') {
+                noticeAudioContext.resume().catch(() => {});
+            }
+        } catch (error) {
+            console.warn('通知音を初期化できませんでした。', error);
+        }
+    }
+    document.addEventListener('pointerdown', unlockNoticeAudio, { once: true });
+    document.addEventListener('keydown', unlockNoticeAudio, { once: true });
+
+    function playNoticeSound() {
+        if (!getNoticeSettings().sound || !noticeAudioContext || noticeAudioContext.state !== 'running') return;
+        try {
+            [0, 0.35, 0.7].forEach((offset) => {
+                const oscillator = noticeAudioContext.createOscillator();
+                const gain = noticeAudioContext.createGain();
+                const startAt = noticeAudioContext.currentTime + offset;
+                oscillator.type = 'sine';
+                oscillator.frequency.value = 880;
+                gain.gain.setValueAtTime(0.0001, startAt);
+                gain.gain.exponentialRampToValueAtTime(0.18, startAt + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.22);
+                oscillator.connect(gain);
+                gain.connect(noticeAudioContext.destination);
+                oscillator.start(startAt);
+                oscillator.stop(startAt + 0.23);
+            });
+        } catch (error) {
+            console.warn('通知音を再生できませんでした。', error);
+        }
+    }
+
+    function notifyBySelectedMethods() {
+        const settings = getNoticeSettings();
+        if (settings.sound) playNoticeSound();
+        if (settings.vibration && typeof navigator.vibrate === 'function') {
+            navigator.vibrate([500, 250, 500]);
+        }
+    }
     const noticeEl = document.getElementById('medi-header-notice');
     const textEl = document.getElementById('medi-header-notice-text');
 
@@ -151,6 +215,7 @@ if ($notice_user_id) {
 
         textEl.textContent = `⏰ 【${matched.label}のお薬時間です！】設定時刻（${matched.time}）になりました。`;
         noticeEl.style.display = 'flex';
+        notifyBySelectedMethods();
         startMedFlow(key);
     }
 
