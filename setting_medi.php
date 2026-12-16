@@ -118,6 +118,17 @@
 
         <p>服薬する時刻を選択してください。</p>
 
+        <div id="mealRelationArea" class="meal-relation-area">
+            <label for="mealRelationSelect">食事とのタイミング</label>
+            <select id="mealRelationSelect">
+                <option value="">選択してください</option>
+                <option value="before">食前</option>
+                <option value="after">食後</option>
+                <option value="between">食間</option>
+            </select>
+            <p class="meal-relation-help">朝・昼・夜のお薬に設定できます。</p>
+        </div>
+
         <div class="time-select">
 
             <div class="time-wheel" id="hourWheel">

@@ -546,3 +546,17 @@ body {
         width: 140px;
     }
 }
+
+/* 食前・食後・食間の選択 */
+.meal-relation-area { margin: 18px 0 8px; text-align: left; }
+.meal-relation-area[hidden] { display: none; }
+.meal-relation-area label { display: block; margin-bottom: 8px; color: #174d65; font-size: 14px; font-weight: bold; }
+.meal-relation-area select { display: block; width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid #9bbbc9; border-radius: 8px; background: #f8fcfe; color: #174d65; font-size: 16px; }
+.meal-relation-help { margin: 6px 0 0; color: #687b83; font-size: 12px; }
+.calendar td .meal-relation-label { display: block; margin-top: 4px; color: #2876b9; font-size: 13px; font-weight: 700; }
+#timeModal .modal-content { width: 380px; }
+@media (max-width: 600px) {
+    #timeModal .modal-content { width: calc(100% - 28px); max-width: 380px; padding: 20px 16px; }
+    .meal-relation-area select { min-height: 46px; font-size: 16px; }
+    .calendar td .meal-relation-label { font-size: 10px; margin-top: 2px; }
+}
