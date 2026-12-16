@@ -24,7 +24,7 @@ $settings_user_key = json_encode((string)$_SESSION['user_id'], JSON_UNESCAPED_UN
     <main class="main-container-section">
         <section class="notice-settings" aria-labelledby="noticeSettingsTitle">
             <h2 id="noticeSettingsTitle">通知設定</h2>
-            <p class="notice-settings-description">服薬時間になったときの通知方法を選択できます。変更は自動で保存されます。</p>
+            <p class="notice-settings-description">服薬時間になったときの通知方法を選択できます。チェックを変更したあと、「設定」ボタンを押してください。</p>
 
             <div class="notice-setting-row">
                 <label class="notice-setting-label" for="noticeSoundEnabled">通知音</label>
@@ -36,7 +36,8 @@ $settings_user_key = json_encode((string)$_SESSION['user_id'], JSON_UNESCAPED_UN
                 <input class="notice-setting-switch" type="checkbox" id="noticeVibrationEnabled" checked>
             </div>
 
-            <p class="notice-setting-status" id="noticeSettingStatus" role="status" aria-live="polite">設定を読み込んでいます。</p>
+            <p class="notice-setting-status" id="noticeSettingStatus" role="status" aria-live="polite">現在の設定を読み込みました。</p>
+            <button type="button" class="large-btn notice-save-btn" id="saveNoticeSettings">設定</button>
             <a href="settings.php" class="large-btn notice-back-btn">設定画面に戻る</a>
         </section>
     </main>
@@ -78,12 +79,7 @@ $settings_user_key = json_encode((string)$_SESSION['user_id'], JSON_UNESCAPED_UN
             }
         }
 
-        soundToggle.addEventListener('change', saveSettings);
-        vibrationToggle.addEventListener('change', saveSettings);
-
-        if (statusText.textContent === '設定を読み込んでいます。') {
-            statusText.textContent = '現在の設定を読み込みました。';
-        }
+        document.getElementById('saveNoticeSettings').addEventListener('click', saveSettings);
     })();
     </script>
 </body>
