@@ -36,7 +36,7 @@ $settings_user_key = json_encode((string)$_SESSION['user_id'], JSON_UNESCAPED_UN
                 <input class="notice-setting-switch" type="checkbox" id="noticeVibrationEnabled" checked>
             </div>
 
-            <p class="notice-setting-status" id="noticeSettingStatus" role="status" aria-live="polite">現在の設定を読み込みました。</p>
+            <p class="notice-setting-status" id="noticeSettingStatus" role="status" aria-live="polite"></p>
             <button type="button" class="large-btn notice-save-btn" id="saveNoticeSettings">設定</button>
             <a href="settings.php" class="large-btn notice-back-btn">設定画面に戻る</a>
         </section>
@@ -48,6 +48,7 @@ $settings_user_key = json_encode((string)$_SESSION['user_id'], JSON_UNESCAPED_UN
         const soundToggle = document.getElementById('noticeSoundEnabled');
         const vibrationToggle = document.getElementById('noticeVibrationEnabled');
         const statusText = document.getElementById('noticeSettingStatus');
+        const savedMessageKey = 'medi_notice_settings_saved';
 
         let settings = { sound: true, vibration: true };
 
@@ -64,6 +65,13 @@ $settings_user_key = json_encode((string)$_SESSION['user_id'], JSON_UNESCAPED_UN
 
         soundToggle.checked = settings.sound;
         vibrationToggle.checked = settings.vibration;
+
+        // 保存後に同じ画面を再読み込みし、時間設定画面と同じ形式で完了を表示
+        if (sessionStorage.getItem(savedMessageKey) === '1') {
+            statusText.textContent = '通知設定を更新しました！';
+            statusText.classList.add('notice-setting-success');
+            sessionStorage.removeItem(savedMessageKey);
+        }
 
         // 「設定」ボタンのクリック操作中に音声コンテキストを有効化する
         // Chromeの自動再生制限に対して、ユーザー操作を音声再生の許可につなげる
@@ -111,7 +119,8 @@ $settings_user_key = json_encode((string)$_SESSION['user_id'], JSON_UNESCAPED_UN
 
             try {
                 localStorage.setItem(storageKey, JSON.stringify(settings));
-                statusText.textContent = '設定を保存しました。';
+                sessionStorage.setItem(savedMessageKey, '1');
+                window.location.reload();
             } catch (error) {
                 statusText.textContent = '保存できませんでした。ブラウザの保存設定を確認してください。';
             }
