@@ -562,21 +562,45 @@ body {
 }
 
 
-/* 食前・食後・食間を分かりやすく選択 */
+/* 食前・食後・食間：横並びタブ */
 .meal-relation-area { margin: 18px 0 8px; text-align: left; }
 .meal-relation-area[hidden] { display: none; }
-.meal-relation-title { margin: 0 0 5px; color: #174d65; font-size: 16px; font-weight: 700; }
+.meal-relation-title { margin: 0 0 10px; color: #174d65; font-size: 16px; font-weight: 700; }
 .meal-relation-description { margin: 0 0 12px; color: #687b83; font-size: 13px; }
-.meal-relation-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.meal-relation-option { min-width: 0; min-height: 76px; padding: 10px 4px; border: 2px solid #c7d9df; border-radius: 10px; background: #f8fcfe; color: #174d65; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
-.meal-relation-option[aria-pressed="true"] { border-color: #269b79; background: #e7f6f0; box-shadow: inset 0 0 0 1px #269b79; }
-.meal-option-label { font-size: 17px; font-weight: 700; }
-.meal-option-description { color: #687b83; font-size: 10px; line-height: 1.3; }
-.meal-relation-option[aria-pressed="true"] .meal-option-label { color: #167454; }
+.meal-relation-options {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 10px;
+    background: #edf1f5;
+}
+.meal-relation-option {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 42px;
+    padding: 9px 4px;
+    border: 0;
+    border-radius: 7px;
+    background: #edf1f5;
+    color: #4b5563;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+}
+.meal-relation-option[aria-pressed="true"] {
+    background: #2876b9;
+    color: #fff;
+}
+.meal-relation-option:focus-visible {
+    outline: 2px solid #174d65;
+    outline-offset: 2px;
+}
 .meal-relation-native-select { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 @media (max-width: 400px) {
- .meal-relation-options { gap: 5px; }
- .meal-relation-option { min-height: 70px; padding: 8px 2px; }
- .meal-option-label { font-size: 15px; }
- .meal-option-description { font-size: 9px; }
+    .meal-relation-options { gap: 3px; padding: 3px; }
+    .meal-relation-option { min-height: 40px; padding: 8px 2px; font-size: 14px; }
 }
