@@ -147,6 +147,7 @@ cells.forEach((cell, index) => {
         const isBedtime = this.dataset.timing === "bedtime";
         mealRelationArea.hidden = isBedtime;
         mealRelationSelect.value = this.dataset.mealRelation || "";
+        updateMealRelationButtons();
         const [hour, minute] = time.split(":");
 
         setWheelValue(hourWheel, hour);
