@@ -119,14 +119,16 @@
         <p>服薬する時刻を選択してください。</p>
 
         <div id="mealRelationArea" class="meal-relation-area">
-            <label for="mealRelationSelect">食事とのタイミング</label>
-            <select id="mealRelationSelect">
-                <option value="">選択してください</option>
-                <option value="before">食前</option>
-                <option value="after">食後</option>
-                <option value="between">食間</option>
+            <p class="meal-relation-title">食事とのタイミング</p>
+            <p class="meal-relation-description">いつ飲むお薬か選んでください。</p>
+            <div class="meal-relation-options" role="group" aria-label="食事とのタイミング">
+                <button type="button" class="meal-relation-option" data-meal-value="before" aria-pressed="false"><span class="meal-option-label">食前</span><span class="meal-option-description">食事の前</span></button>
+                <button type="button" class="meal-relation-option" data-meal-value="after" aria-pressed="false"><span class="meal-option-label">食後</span><span class="meal-option-description">食事の後</span></button>
+                <button type="button" class="meal-relation-option" data-meal-value="between" aria-pressed="false"><span class="meal-option-label">食間</span><span class="meal-option-description">食事と食事の間</span></button>
+            </div>
+            <select id="mealRelationSelect" class="meal-relation-native-select" aria-hidden="true" tabindex="-1">
+                <option value="">選択してください</option><option value="before">食前</option><option value="after">食後</option><option value="between">食間</option>
             </select>
-            <p class="meal-relation-help">朝・昼・夜のお薬に設定できます。</p>
         </div>
 
         <div class="time-select">

@@ -339,3 +339,21 @@ document.getElementById("closeCompleteBtn").addEventListener("click", function()
 document.getElementById("homeCompleteBtn").addEventListener("click", function() {
     window.location.href = "home.php";
 });
+
+// 食前・食後・食間の選択ボタンを同期
+const mealRelationSelectElement = document.getElementById("mealRelationSelect");
+const mealRelationOptionButtons = document.querySelectorAll(".meal-relation-option");
+
+function updateMealRelationButtons() {
+    mealRelationOptionButtons.forEach(button => {
+        const isSelected = button.dataset.mealValue === mealRelationSelectElement.value;
+        button.setAttribute("aria-pressed", String(isSelected));
+    });
+}
+
+mealRelationOptionButtons.forEach(button => {
+    button.addEventListener("click", function() {
+        mealRelationSelectElement.value = this.dataset.mealValue;
+        updateMealRelationButtons();
+    });
+});
