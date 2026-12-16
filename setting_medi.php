@@ -122,12 +122,13 @@
             <p class="meal-relation-title">食事とのタイミング</p>
             <p class="meal-relation-description">いつ飲むお薬か選んでください。</p>
             <div class="meal-relation-options" role="group" aria-label="食事とのタイミング">
+                <button type="button" class="meal-relation-option" data-meal-value="" aria-pressed="true">指定なし</button>
                 <button type="button" class="meal-relation-option" data-meal-value="before" aria-pressed="false">食前</button>
                 <button type="button" class="meal-relation-option" data-meal-value="between" aria-pressed="false">食間</button>
                 <button type="button" class="meal-relation-option" data-meal-value="after" aria-pressed="false">食後</button>
             </div>
             <select id="mealRelationSelect" class="meal-relation-native-select" aria-hidden="true" tabindex="-1">
-                <option value="">選択してください</option><option value="before">食前</option><option value="after">食後</option><option value="between">食間</option>
+                <option value="">指定なし</option><option value="before">食前</option><option value="between">食間</option><option value="after">食後</option>
             </select>
         </div>
 
