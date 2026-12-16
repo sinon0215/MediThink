@@ -446,3 +446,13 @@ body {
         font-size: 20px;
     }
 }
+
+
+/* 通知設定の保存完了メッセージ（時間設定画面と統一） */
+.notice-setting-success {
+    margin: 12px 0 18px;
+    color: #38856f;
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: center;
+}
