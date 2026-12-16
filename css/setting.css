@@ -318,3 +318,90 @@ body {
         font-size: 22px;
     }
 }
+
+
+/* =========================================================
+   通知設定画面・設定ボタンの共通スタイル
+   ========================================================= */
+.home-body .setting-btn {
+    flex-wrap: wrap;
+}
+
+.home-body .setting-btns {
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.notice-settings {
+    width: min(90%, 680px);
+    margin: 28px auto;
+    padding: 22px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+}
+
+.notice-settings h2 {
+    margin: 0 0 8px;
+    font-size: 1.2rem;
+}
+
+.notice-settings-description {
+    margin: 0 0 18px;
+    color: #666666;
+    font-size: .9rem;
+}
+
+.notice-setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid #eeeeee;
+}
+
+.notice-setting-label {
+    font-weight: 600;
+}
+
+.notice-setting-switch {
+    width: 48px;
+    height: 26px;
+    flex: 0 0 auto;
+    accent-color: #35a99a;
+    cursor: pointer;
+}
+
+.notice-setting-status {
+    min-height: 1.4em;
+    margin: 12px 0 18px;
+    color: #38856f;
+    font-size: .85rem;
+}
+
+.notice-back-btn {
+    width: 100%;
+    max-width: 350px;
+    height: 64px;
+    margin: 12px auto 0;
+    font-size: 22px;
+}
+
+@media (max-width: 900px) {
+    .home-body .setting-btns {
+        align-items: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .notice-settings {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .notice-back-btn {
+        height: 56px;
+        font-size: 18px;
+    }
+}
