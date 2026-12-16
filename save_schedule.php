@@ -75,6 +75,7 @@ foreach ($data['schedules'] as $schedule) {
     $day = $schedule['day_of_week'];
     $timing = $schedule['medication_timing'];
     $time = $schedule['scheduled_time'];
+    $meal_relation = $schedule['meal_relation'] ?? null;
     
     if (
     !is_int($day) ||
