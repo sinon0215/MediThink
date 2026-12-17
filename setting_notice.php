@@ -24,7 +24,8 @@ $settings_user_key = json_encode((string)$_SESSION['user_id'], JSON_UNESCAPED_UN
     <main class="main-container-section">
         <section class="notice-settings" aria-labelledby="noticeSettingsTitle">
             <h2 id="noticeSettingsTitle">通知設定</h2>
-            <p class="notice-settings-description">服薬時間になったときの通知方法を選択できます。チェックを変更したあと、「設定」ボタンを押してください。</p>
+            <p class="notice-settings-description">服薬時間になったときの通知方法を選択できます。<br>
+                チェックを変更したあと、「設定」ボタンを押してください。</p>
 
             <div class="notice-setting-row">
                 <label class="notice-setting-label" for="noticeSoundEnabled">通知音</label>

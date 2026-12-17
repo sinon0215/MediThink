@@ -343,13 +343,13 @@ body {
 
 .notice-settings h2 {
     margin: 0 0 8px;
-    font-size: 1.2rem;
+    font-size: 40px;
 }
 
 .notice-settings-description {
     margin: 0 0 18px;
     color: #666666;
-    font-size: .9rem;
+    font-size: 20px;
 }
 
 .notice-setting-row {
@@ -359,6 +359,7 @@ body {
     gap: 16px;
     padding: 16px 0;
     border-top: 1px solid #eeeeee;
+    font-size: 30px;
 }
 
 .notice-setting-label {
