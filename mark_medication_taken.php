@@ -1,4 +1,3 @@
-cat << 'EOF' > /var/www/html/MediThink/mark_medication_taken.php
 <?php
 date_default_timezone_set('Asia/Tokyo');
 
@@ -8,16 +7,27 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 
 header('Content-Type: application/json; charset=utf-8');
 
-if (!isset($_SESSION['user_id'])) {
-    http_response_code(401);
-    echo json_encode(['ok' => false, 'error' => 'Unauthorized']);
+function respond(int $status, array $data): void
+{
+    http_response_code($status);
+    echo json_encode($data, JSON_UNESCAPED_UNICODE);
     exit;
 }
 
+if (!isset($_SESSION['user_id'])) {
+    respond(401, ['ok' => false, 'error' => 'ログインしてください。']);
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(405);
-    echo json_encode(['ok' => false, 'error' => 'Method Not Allowed']);
-    exit;
+    respond(405, ['ok' => false, 'error' => '不正なアクセスです。']);
+}
+
+$data = json_decode(file_get_contents('php://input'), true);
+$timing = is_array($data) ? ($data['timing'] ?? '') : '';
+
+$allowedTimings = ['morning', 'noon', 'evening', 'bedtime'];
+if (!is_string($timing) || !in_array($timing, $allowedTimings, true)) {
+    respond(400, ['ok' => false, 'error' => '服薬時間帯を特定できません。']);
 }
 
 $db_host = 'localhost';
@@ -33,52 +43,40 @@ try {
         [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
     );
 
-    $user_id = (int)$_SESSION['user_id'];
-    $today_str = date('Y-m-d');
-    $timing = $_SESSION['target_medication_timing'] ?? null;
+    $userId = (int)$_SESSION['user_id'];
+    $today = date('Y-m-d');
+    $dayOfWeek = (int)date('w');
 
-    if (!$timing) {
-        $today_dow = (int)date('w');
-        $now = date('H:i:s');
-        $stmtFind = $pdo->prepare(
-            "SELECT medication_timing
-             FROM medication_schedules
-             WHERE user_id = ?
-               AND day_of_week = ?
-               AND scheduled_time >= ?
-               AND medication_timing NOT IN (
-                   SELECT medication_timing
-                   FROM medication_logs
-                   WHERE user_id = ? AND taken_date = ?
-               )
-             ORDER BY scheduled_time ASC
-             LIMIT 1"
-        );
-        $stmtFind->execute([$user_id, $today_dow, $now, $user_id, $today_str]);
-        $timing = $stmtFind->fetchColumn();
+    // 今日の本人の服薬予定に含まれる時間帯か確認
+    $check = $pdo->prepare(
+        "SELECT 1
+         FROM medication_schedules
+         WHERE user_id = ?
+           AND day_of_week = ?
+           AND medication_timing = ?
+         LIMIT 1"
+    );
+    $check->execute([$userId, $dayOfWeek, $timing]);
+
+    if (!$check->fetchColumn()) {
+        respond(400, ['ok' => false, 'error' => '今日の服薬予定が見つかりません。']);
     }
 
-    if (!$timing) {
-        http_response_code(400);
-        echo json_encode(['ok' => false, 'error' => '記録対象のスケジュールがありません']);
-        exit;
-    }
-
-    $stmt = $pdo->prepare(
+    // 同じ日の同じ時間帯が既に記録されていても成功として扱う
+    $insert = $pdo->prepare(
         "INSERT IGNORE INTO medication_logs (user_id, taken_date, medication_timing)
          VALUES (?, ?, ?)"
     );
-    $stmt->execute([$user_id, $today_str, $timing]);
+    $insert->execute([$userId, $today, $timing]);
 
     unset($_SESSION['target_medication_timing']);
 
-    echo json_encode([
+    respond(200, [
         'ok' => true,
-        'taken_date' => $today_str,
-        'medication_timing' => $timing,
+        'taken_date' => $today,
+        'medication_timing' => $timing
     ]);
 } catch (PDOException $e) {
     error_log('mark_medication_taken error: ' . $e->getMessage());
-    http_response_code(500);
-    echo json_encode(['ok' => false, 'error' => 'DB error']);
+    respond(500, ['ok' => false, 'error' => '服薬記録の保存に失敗しました。']);
 }
