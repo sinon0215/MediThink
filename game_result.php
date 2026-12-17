@@ -192,52 +192,46 @@ if (!in_array($recordToken, $_SESSION['saved_game_tokens'], true)) {
             const STORAGE_RECORD_MODE = 'medi_record_mode';
             const STORAGE_RETURN_URL = 'medi_notice_return_url';
             const STORAGE_TRIGGERED_KEY = 'medi_notice_triggered_key';
-            
+
             const actionBtn = document.getElementById('result-action-btn');
             if (!actionBtn) return;
 
+            // 通知から開始したゲームの場合だけ、服薬完了ボタンに切り替える
             const isRecordMode = sessionStorage.getItem(STORAGE_RECORD_MODE) === '1';
+            if (!isRecordMode) return;
 
-            if (isRecordMode) {
-    actionBtn.textContent = '薬を飲みました！';
-    actionBtn.href = 'home.php';
+            actionBtn.textContent = '薬を飲みました！';
+            actionBtn.href = 'home.php';
 
-    actionBtn.addEventListener('click', async (e) => {
-        e.preventDefault();
+            actionBtn.addEventListener('click', async (event) => {
+                event.preventDefault();
 
-        const returnUrl = sessionStorage.getItem(STORAGE_RETURN_URL) || 'home.php';
+                const returnUrl = sessionStorage.getItem(STORAGE_RETURN_URL) || 'home.php';
 
-        try {
-                const response = await fetch('mark_medication_taken.php', {
-                    method: 'POST',
-                    credentials: 'same-origin',
-                });
+                try {
+                    const response = await fetch('mark_medication_taken.php', {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                    });
+                    const result = await response.json();
 
-                const result = await response.json();
+                    if (!response.ok || !result.ok) {
+                        alert('服薬記録に失敗しました。もう一度お試しください。');
+                        return;
+                    }
 
-                if (!response.ok || !result.ok) {
-                    alert('服薬記録に失敗しました。もう一度お試しください。');
-                    return;
+                    // 服薬記録が成功した場合だけ、再通知予約と通知用状態を解除
+                    sessionStorage.removeItem('medi_reminder_after');
+                    sessionStorage.removeItem('medi_reminder_timing');
+                    sessionStorage.removeItem(STORAGE_RECORD_MODE);
+                    sessionStorage.removeItem(STORAGE_RETURN_URL);
+                    sessionStorage.removeItem(STORAGE_TRIGGERED_KEY);
+
+                    window.location.href = returnUrl;
+                } catch (error) {
+                    console.error('Failed to mark medication taken:', error);
+                    alert('通信エラーが発生しました。もう一度お試しください。');
                 }
-
-                // 服薬記録が成功した場合だけ再通知予約を解除
-                sessionStorage.removeItem('medi_reminder_after');
-                sessionStorage.removeItem('medi_reminder_timing');
-
-                sessionStorage.removeItem(STORAGE_RECORD_MODE);
-                sessionStorage.removeItem(STORAGE_RETURN_URL);
-                sessionStorage.removeItem(STORAGE_TRIGGERED_KEY);
-
-                window.location.href = returnUrl;
-
-            } catch (err) {
-                console.error('Failed to mark medication taken:', err);
-                alert('通信エラーが発生しました。もう一度お試しください。');
-            }
-    });
-      
+            });
         })();
         </script>
-
-    </body>
-    </html>
