@@ -95,7 +95,7 @@ $random_game = $games[random_int(0, count($games) - 1)];
             </a>
 
             <button type="button" id="not-taken-btn" class="medium-btn not-taken-button">
-                まだ飲んでいない
+                食後（30分後）
             </button>
         </div>
     </main>
@@ -109,7 +109,7 @@ $random_game = $games[random_int(0, count($games) - 1)];
         sessionStorage.removeItem('medi_record_mode');
         sessionStorage.removeItem('medi_notice_return_url');
 
-        sessionStorage.setItem('medi_reminder_after', String(Date.now() + 1 * 60 * 1000));
+        sessionStorage.setItem('medi_reminder_after', String(Date.now() + 30 * 60 * 1000));
         sessionStorage.setItem(
             'medi_reminder_timing',
             (sessionStorage.getItem('medi_notice_triggered_key') || '').split('_').pop()
