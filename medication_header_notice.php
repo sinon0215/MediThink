@@ -211,7 +211,7 @@ if ($notice_user_id) {
 
         setTimeout(() => {
             window.location.href = GAME_TARGET_URL;
-        }, 5000);
+        }, 3000);
     }
 
     function checkNotice() {
