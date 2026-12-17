@@ -1,6 +1,12 @@
 (() => {
-    const cards = document.querySelectorAll(".medication-image-card");
-    if (!cards.length) return;
+    const preview = document.getElementById("modalMedicationImagePreview");
+    const status = document.getElementById("modalMedicationImageStatus");
+    const input = document.getElementById("modalMedicationImageInput");
+    const deleteButton = document.getElementById("modalMedicationImageDelete");
+
+    if (!preview || !status || !input || !deleteButton) return;
+
+    let selectedTiming = null;
 
     async function requestImages(options = {}) {
         const response = await fetch("medication_images.php", {
@@ -14,13 +20,9 @@
         return result;
     }
 
-    function updateCard(card, imagePath) {
-        const preview = card.querySelector(".medication-image-preview");
-        const status = card.querySelector(".medication-image-status");
-        const deleteButton = card.querySelector(".medication-image-delete");
-
-        if (imagePath) {
-            preview.src = imagePath + "?v=" + Date.now();
+    function showImage(path) {
+        if (path) {
+            preview.src = path + "?v=" + Date.now();
             preview.hidden = false;
             status.textContent = "画像を登録済みです";
             deleteButton.hidden = false;
@@ -32,73 +34,72 @@
         }
     }
 
-    async function loadImages() {
-        const result = await requestImages();
-        cards.forEach(card => {
-            updateCard(card, result.images[card.dataset.timing] || "");
-        });
+    async function loadSelectedImage() {
+        if (!selectedTiming) return;
+        status.textContent = "画像を読み込み中...";
+        try {
+            const result = await requestImages();
+            showImage(result.images[selectedTiming] || "");
+        } catch (error) {
+            console.error(error);
+            status.textContent = "画像を読み込めませんでした";
+        }
     }
 
-    cards.forEach(card => {
-        const timing = card.dataset.timing;
-        const input = card.querySelector(".medication-image-input");
-        const deleteButton = card.querySelector(".medication-image-delete");
-
-        input.addEventListener("change", async () => {
-            const file = input.files && input.files[0];
-            if (!file) return;
-
-            if (!["image/jpeg", "image/png", "image/gif", "image/webp"].includes(file.type)) {
-                alert("JPEG・PNG・GIF・WEBP形式の画像を選択してください。");
-                input.value = "";
-                return;
-            }
-            if (file.size > 5 * 1024 * 1024) {
-                alert("画像は5MB以下にしてください。");
-                input.value = "";
-                return;
-            }
-
-            const formData = new FormData();
-            formData.append("action", "upload");
-            formData.append("timing", timing);
-            formData.append("medication_image", file);
-
-            try {
-                const result = await requestImages({
-                    method: "POST",
-                    body: formData
-                });
-                updateCard(card, result.image_path);
-                alert("画像を登録しました！");
-            } catch (error) {
-                console.error(error);
-                alert(error.message || "画像の登録に失敗しました。");
-            } finally {
-                input.value = "";
-            }
-        });
-
-        deleteButton.addEventListener("click", async () => {
-            if (!confirm("この時間帯の薬の画像を削除しますか？")) return;
-
-            const formData = new FormData();
-            formData.append("action", "delete");
-            formData.append("timing", timing);
-
-            try {
-                await requestImages({ method: "POST", body: formData });
-                updateCard(card, "");
-                alert("画像を削除しました。");
-            } catch (error) {
-                console.error(error);
-                alert(error.message || "画像の削除に失敗しました。");
-            }
-        });
+    window.addEventListener("medication-timing-selected", event => {
+        selectedTiming = event.detail.timing;
+        input.value = "";
+        loadSelectedImage();
     });
 
-    loadImages().catch(error => {
-        console.error(error);
-        alert("登録済み画像の読み込みに失敗しました。");
+    input.addEventListener("change", async () => {
+        const file = input.files && input.files[0];
+        if (!file || !selectedTiming) return;
+
+        if (!["image/jpeg", "image/png", "image/gif", "image/webp"].includes(file.type)) {
+            alert("JPEG・PNG・GIF・WEBP形式の画像を選択してください。");
+            input.value = "";
+            return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+            alert("画像は5MB以下にしてください。");
+            input.value = "";
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("action", "upload");
+        formData.append("timing", selectedTiming);
+        formData.append("medication_image", file);
+
+        try {
+            status.textContent = "画像を登録中...";
+            const result = await requestImages({ method: "POST", body: formData });
+            showImage(result.image_path);
+            alert("画像を登録しました！");
+        } catch (error) {
+            console.error(error);
+            alert(error.message || "画像の登録に失敗しました。");
+            loadSelectedImage();
+        } finally {
+            input.value = "";
+        }
+    });
+
+    deleteButton.addEventListener("click", async () => {
+        if (!selectedTiming || !confirm("この時間帯の薬の画像を削除しますか？")) return;
+
+        const formData = new FormData();
+        formData.append("action", "delete");
+        formData.append("timing", selectedTiming);
+
+        try {
+            await requestImages({ method: "POST", body: formData });
+            showImage("");
+            alert("画像を削除しました。");
+        } catch (error) {
+            console.error(error);
+            alert(error.message || "画像の削除に失敗しました。");
+        }
     });
 })();
