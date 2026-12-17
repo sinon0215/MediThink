@@ -88,7 +88,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <main class="login-page">
         <section class="info flex-fill" aria-label="MediThink ログイン画面">            
             <div class="logo" aria-label="MediThink">
-                <img src="./image/logo.png" height="350px">
+                <img src="./image/logo.png">
             </div>
             <h1 class="title-label">ログイン画面</h1>
         </section>

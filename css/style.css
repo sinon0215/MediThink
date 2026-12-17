@@ -35,6 +35,10 @@ body {
     width: auto;
 }
 
+.logo img{
+    height: 350px;
+}
+
 body.login-body {
     background-color: #f0f4f8;
     width: 100%;
@@ -711,8 +715,8 @@ body.home-body {
         height: auto;
     }
 
-    .login-body .logo img {
-        height: 200px;
+    .logo img {
+        height: 350px;
         width: auto;
         max-width: 100%;
         object-fit: contain;
@@ -952,18 +956,15 @@ body.home-body {
     .home-body .menu-btn {
         padding-top: 90px;
     }
-<<<<<<< HEAD
 }
 /* Edgeが自動で出す目のマークを消す */
 .form-input::-ms-reveal,
 .form-input::-ms-clear {
     display: none;
-=======
 
     
     .info {
         flex: none;
         height: 30vh;
     }
->>>>>>> 79807e6 (幅更新)
 }
