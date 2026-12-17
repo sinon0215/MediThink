@@ -90,6 +90,11 @@ $random_game = $games[random_int(0, count($games) - 1)];
     <!-- メインコンテンツ (.main-container) -->
     <main class="main-container">
         <div class="game-start-buttons">
+            <section id="medication-preparation" hidden style="width:100%; max-width:520px; text-align:center; padding:24px 18px; background:rgba(255,255,255,.92); border-radius:16px; box-shadow:0 3px 12px rgba(0,0,0,.12);">
+                <h2 style="font-size:26px; margin-bottom:18px; color:#2e75b6;">この薬を準備しましょう</h2>
+                <img id="preparation-medication-image" src="" alt="登録した薬の画像" style="display:block; max-width:100%; max-height:280px; width:auto; height:auto; object-fit:contain; margin:0 auto;">
+            </section>
+
             <a href="<?= htmlspecialchars($random_game, ENT_QUOTES, 'UTF-8') ?>" class="medium-btn start-button">
                 薬を飲む
             </a>
@@ -101,6 +106,31 @@ $random_game = $games[random_int(0, count($games) - 1)];
     </main>
 
     <script>
+    // 通知対象の時間帯に登録された薬の画像があれば、ゲーム開始前に表示する
+    (async function showMedicationPreparation() {
+        const triggeredKey = sessionStorage.getItem('medi_notice_triggered_key') || '';
+        const timing = triggeredKey.split('_').pop();
+        if (!['morning', 'noon', 'evening', 'bedtime'].includes(timing)) return;
+
+        try {
+            const response = await fetch('medication_images.php', {
+                credentials: 'same-origin'
+            });
+            const result = await response.json();
+            if (!response.ok || !result.success) return;
+
+            const imagePath = result.images && result.images[timing];
+            if (!imagePath) return;
+
+            const section = document.getElementById('medication-preparation');
+            const image = document.getElementById('preparation-medication-image');
+            image.src = imagePath + '?v=' + Date.now();
+            section.hidden = false;
+        } catch (error) {
+            console.error('薬の画像を読み込めませんでした。', error);
+        }
+    })();
+
     document.getElementById('not-taken-btn').addEventListener('click', function () {
         if (!confirm('30分後にもう一度お知らせします。ホーム画面に戻りますか？')) {
             return;
