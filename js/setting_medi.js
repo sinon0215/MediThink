@@ -137,6 +137,11 @@ cells.forEach((cell, index) => {
         updateWheelSelection(hourWheel);
         updateWheelSelection(minuteWheel);
 
+        window.currentMedicationTiming = this.dataset.timing;
+        window.dispatchEvent(new CustomEvent("medication-timing-selected", {
+            detail: { timing: this.dataset.timing }
+        }));
+
         modal.style.display = "flex";
     });
 });
