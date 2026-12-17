@@ -209,9 +209,16 @@ if (!in_array($recordToken, $_SESSION['saved_game_tokens'], true)) {
                 const returnUrl = sessionStorage.getItem(STORAGE_RETURN_URL) || 'home.php';
 
                 try {
+                    const triggeredKey = sessionStorage.getItem(STORAGE_TRIGGERED_KEY) || '';
+                    const timing = triggeredKey.split('_').pop();
+
                     const response = await fetch('mark_medication_taken.php', {
                         method: 'POST',
                         credentials: 'same-origin',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ timing }),
                     });
                     const result = await response.json();
 
