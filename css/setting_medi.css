@@ -604,3 +604,91 @@ body {
     .meal-relation-options { gap: 3px; padding: 3px; }
     .meal-relation-option { min-height: 40px; padding: 8px 2px; font-size: 14px; }
 }
+
+
+/* 時間帯ごとのお薬画像設定 */
+.medication-image-settings {
+    width: min(1100px, 94%);
+    margin: 36px auto 50px;
+    padding: 24px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 3px 12px rgba(23, 77, 101, 0.12);
+}
+.medication-image-settings h2 {
+    margin: 0 0 8px;
+    color: #174d65;
+    text-align: center;
+}
+.medication-image-description {
+    margin: 0 0 22px;
+    color: #536873;
+    text-align: center;
+    line-height: 1.7;
+}
+.medication-image-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+.medication-image-card {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #c8e1ec;
+    border-radius: 12px;
+    background: #f8fcfe;
+    text-align: center;
+}
+.medication-image-card h3 {
+    margin: 0 0 12px;
+    color: #174d65;
+    font-size: 17px;
+}
+.medication-image-preview {
+    display: block;
+    width: 100%;
+    height: 130px;
+    margin: 0 auto 10px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #fff;
+}
+.medication-image-preview[hidden] { display: none; }
+.medication-image-status {
+    min-height: 20px;
+    margin: 8px 0 12px;
+    color: #687b83;
+    font-size: 13px;
+}
+.medication-image-upload {
+    display: inline-block;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #2876b9;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+}
+.medication-image-upload input { display: none; }
+.medication-image-delete {
+    display: block;
+    margin: 10px auto 0;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 7px;
+    background: #d9534f;
+    color: #fff;
+    cursor: pointer;
+}
+.medication-image-delete[hidden] { display: none; }
+@media (max-width: 800px) {
+    .medication-image-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+    .medication-image-settings { padding: 18px 12px; }
+    .medication-image-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+    .medication-image-card { padding: 10px 7px; }
+    .medication-image-preview { height: 100px; }
+    .medication-image-upload { padding: 9px 8px; font-size: 12px; }
+}
