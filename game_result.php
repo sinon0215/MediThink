@@ -191,36 +191,51 @@ if (!in_array($recordToken, $_SESSION['saved_game_tokens'], true)) {
         (() => {
             const STORAGE_RECORD_MODE = 'medi_record_mode';
             const STORAGE_RETURN_URL = 'medi_notice_return_url';
-
+            const STORAGE_TRIGGERED_KEY = 'medi_notice_triggered_key';
+            
             const actionBtn = document.getElementById('result-action-btn');
             if (!actionBtn) return;
 
             const isRecordMode = sessionStorage.getItem(STORAGE_RECORD_MODE) === '1';
 
             if (isRecordMode) {
-                // 服薬記録モードのときだけ「薬を飲みました！」に変更し、リンク先を home.php にする
-                actionBtn.textContent = '薬を飲みました！';
-                actionBtn.href = 'home.php';
+    actionBtn.textContent = '薬を飲みました！';
+    actionBtn.href = 'home.php';
 
-                actionBtn.addEventListener('click', async (e) => {
-                    e.preventDefault();
+    actionBtn.addEventListener('click', async (e) => {
+        e.preventDefault();
 
-                    sessionStorage.removeItem(STORAGE_RECORD_MODE);
-                    const returnUrl = sessionStorage.getItem(STORAGE_RETURN_URL) || 'home.php';
-                    sessionStorage.removeItem(STORAGE_RETURN_URL);
+        const returnUrl = sessionStorage.getItem(STORAGE_RETURN_URL) || 'home.php';
 
-                    try {
-                        await fetch('mark_medication_taken.php', {
-                            method: 'POST',
-                            credentials: 'same-origin',
-                        });
-                    } catch (err) {
-                        console.error('Failed to mark medication taken:', err);
-                    }
-
-                    window.location.href = returnUrl;
+        try {
+                const response = await fetch('mark_medication_taken.php', {
+                    method: 'POST',
+                    credentials: 'same-origin',
                 });
+
+                const result = await response.json();
+
+                if (!response.ok || !result.ok) {
+                    alert('服薬記録に失敗しました。もう一度お試しください。');
+                    return;
+                }
+
+                // 服薬記録が成功した場合だけ再通知予約を解除
+                sessionStorage.removeItem('medi_reminder_after');
+                sessionStorage.removeItem('medi_reminder_timing');
+
+                sessionStorage.removeItem(STORAGE_RECORD_MODE);
+                sessionStorage.removeItem(STORAGE_RETURN_URL);
+                sessionStorage.removeItem(STORAGE_TRIGGERED_KEY);
+
+                window.location.href = returnUrl;
+
+            } catch (err) {
+                console.error('Failed to mark medication taken:', err);
+                alert('通信エラーが発生しました。もう一度お試しください。');
             }
+    });
+      
         })();
         </script>
 

@@ -89,8 +89,35 @@ $random_game = $games[random_int(0, count($games) - 1)];
 
     <!-- メインコンテンツ (.main-container) -->
     <main class="main-container">
-        <a href="<?= htmlspecialchars($random_game, ENT_QUOTES, 'UTF-8') ?>" class="medium-btn start-button">スタート</a>
+        <div class="game-start-buttons">
+            <a href="<?= htmlspecialchars($random_game, ENT_QUOTES, 'UTF-8') ?>" class="medium-btn start-button">
+                スタート
+            </a>
+
+            <button type="button" id="not-taken-btn" class="medium-btn not-taken-button">
+                まだ飲んでいない
+            </button>
+        </div>
     </main>
+
+    <script>
+    document.getElementById('not-taken-btn').addEventListener('click', function () {
+        if (!confirm('30分後にもう一度お知らせします。ホーム画面に戻りますか？')) {
+            return;
+        }
+
+        sessionStorage.removeItem('medi_record_mode');
+        sessionStorage.removeItem('medi_notice_return_url');
+
+        sessionStorage.setItem('medi_reminder_after', String(Date.now() + 1 * 60 * 1000));
+        sessionStorage.setItem(
+            'medi_reminder_timing',
+            (sessionStorage.getItem('medi_notice_triggered_key') || '').split('_').pop()
+        );
+
+        window.location.href = 'home.php';
+    });
+    </script>
 
 </body>
 </html>
