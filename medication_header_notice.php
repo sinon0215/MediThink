@@ -241,6 +241,8 @@ if ($notice_user_id) {
                 sessionStorage.removeItem('medi_reminder_timing');
 
                 const key = `${dateStr}_${reminderTiming}`;
+                // 再通知は初回通知と同じ予定キーでも実行できるようにする
+                sessionStorage.removeItem(STORAGE_TRIGGERED_KEY);
                 textEl.textContent =
                     `⏰ 【${reminderSchedule.label}のお薬のお知らせです！】まだ服薬記録がありません。`;
 
@@ -260,6 +262,9 @@ if ($notice_user_id) {
         if (!matched) return;
 
         const key = `${dateStr}_${matched.timing}`;
+
+        // 同じ服薬予定の通知を、画面遷移後に再度実行しない
+        if (sessionStorage.getItem(STORAGE_TRIGGERED_KEY) === key) return;
 
         textEl.textContent =
             `⏰ 【${matched.label}のお薬時間です！】設定時刻（${matched.time}）になりました。`;
