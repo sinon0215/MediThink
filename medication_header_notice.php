@@ -219,77 +219,34 @@ if ($notice_user_id) {
 
                 console.log('現在時刻:', hhmm);
                 console.log('通知スケジュール:', schedules);
-                // 再通知の予約があるか確認
-                // 再通知の予約があるか確認
-        const reminderAt = Number(
-            sessionStorage.getItem('medi_reminder_after')
-        );
-
+                // 30分後の再通知予約を確認
+        const reminderAt = Number(sessionStorage.getItem('medi_reminder_after'));
         const reminderTiming = sessionStorage.getItem('medi_reminder_timing');
 
-        // 再通知の予約がある場合
         if (reminderAt && reminderTiming) {
-
-            // まだ服薬記録がない薬か確認
             const reminderSchedule = schedules.find(
                 item => item.timing === reminderTiming
             );
 
-            // 対象の薬がない場合は予約を削除
+            // 対象の服薬予定がなくなっていた場合は予約を解除
             if (!reminderSchedule) {
                 sessionStorage.removeItem('medi_reminder_after');
                 sessionStorage.removeItem('medi_reminder_timing');
             } else {
+                // 予約時刻までは通常通知を行わない
+                if (Date.now() < reminderAt) return;
 
-                // 1分経過するまでは通常通知を実行しない
-                if (Date.now() < reminderAt) {
-                    return;
-                }
-
-                // 1分経過したら再通知
+                // 期限到来時に予約を解除してから再通知
                 sessionStorage.removeItem('medi_reminder_after');
                 sessionStorage.removeItem('medi_reminder_timing');
 
                 const key = `${dateStr}_${reminderTiming}`;
-
                 textEl.textContent =
                     `⏰ 【${reminderSchedule.label}のお薬のお知らせです！】まだ服薬記録がありません。`;
 
                 noticeEl.style.display = 'flex';
                 notifyBySelectedMethods();
                 startMedFlow(key);
-
-                return;
-            }
-        }
-        if (reminderAt && reminderTiming) {
-
-            // まだ服薬記録がない薬か確認
-            const reminderSchedule = schedules.find(
-                item => item.timing === reminderTiming
-            );
-
-            // 対象の薬が未服薬一覧に存在しない場合は予約を削除
-            if (!reminderSchedule) {
-                sessionStorage.removeItem('medi_reminder_after');
-                sessionStorage.removeItem('medi_reminder_timing');
-            }
-
-            // 30分経過した場合
-            else if (Date.now() >= reminderAt) {
-
-                sessionStorage.removeItem('medi_reminder_after');
-                sessionStorage.removeItem('medi_reminder_timing');
-
-                const key = `${dateStr}_${reminderTiming}`;
-
-                textEl.textContent =
-                    `⏰ 【${reminderSchedule.label}のお薬のお知らせです！】まだ服薬記録がありません。`;
-
-                noticeEl.style.display = 'flex';
-                notifyBySelectedMethods();
-                startMedFlow(key);
-
                 return;
             }
         }
