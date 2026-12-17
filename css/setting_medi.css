@@ -692,3 +692,80 @@ body {
     .medication-image-preview { height: 100px; }
     .medication-image-upload { padding: 9px 8px; font-size: 12px; }
 }
+
+
+/* 時刻設定モーダル内のお薬画像 */
+#timeModal .modal-content {
+    width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+.modal-medication-image {
+    margin: 18px 0 8px;
+    padding: 14px;
+    border: 1px solid #c8e1ec;
+    border-radius: 10px;
+    background: #f8fcfe;
+}
+.modal-medication-image h4 {
+    margin: 0 0 10px;
+    color: #174d65;
+    font-size: 15px;
+}
+#modalMedicationImagePreview {
+    display: block;
+    width: 100%;
+    max-height: 150px;
+    margin: 0 auto 8px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #fff;
+}
+#modalMedicationImagePreview[hidden] { display: none; }
+#modalMedicationImageStatus {
+    margin: 8px 0;
+    color: #687b83;
+    font-size: 13px;
+}
+.modal-medication-image-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.modal-image-upload {
+    display: inline-block;
+    padding: 9px 14px;
+    border-radius: 7px;
+    background: #2876b9;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.modal-image-upload input { display: none; }
+#modalMedicationImageDelete {
+    padding: 9px 12px;
+    border: 0;
+    border-radius: 7px;
+    background: #d9534f;
+    color: #fff;
+    cursor: pointer;
+}
+#modalMedicationImageDelete[hidden] { display: none; }
+.modal-image-help {
+    margin: 9px 0 0;
+    color: #687b83;
+    font-size: 11px;
+}
+@media (max-width: 600px) {
+    #timeModal .modal-content {
+        width: calc(100% - 28px);
+        max-width: 420px;
+        max-height: 88vh;
+        padding: 18px 14px;
+    }
+    .modal-medication-image { padding: 11px; }
+    #modalMedicationImagePreview { max-height: 110px; }
+}
