@@ -105,20 +105,9 @@ const colToDayOfWeek = [1, 2, 3, 4, 5, 6, 0];
 // DBの day_of_week（0:日〜6:土） → カレンダーの列インデックス（0:月〜6:日）
 const dayOfWeekToCol = { 1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 0: 6 };
 
-// カレンダーのマスに時刻と食事区分を表示
+// カレンダーのマスには服薬時刻のみ表示
 function renderScheduleCell(cell) {
-    const relationLabels = { before: "食前", after: "食後", between: "食間" };
-    cell.replaceChildren();
-    const timeText = document.createElement("span");
-    timeText.textContent = cell.dataset.time || "";
-    cell.appendChild(timeText);
-    const relation = relationLabels[cell.dataset.mealRelation] || "";
-    if (relation && cell.dataset.timing !== "bedtime") {
-        const relationText = document.createElement("small");
-        relationText.className = "meal-relation-label";
-        relationText.textContent = relation;
-        cell.appendChild(relationText);
-    }
+    cell.textContent = cell.dataset.time || "";
 }
 
 let selectedCell = null;
@@ -141,13 +130,6 @@ cells.forEach((cell, index) => {
 
         const time = this.dataset.time || "08:00";
 
-        // 朝・昼・夜のみ食事との関係を選択できる
-        const mealRelationArea = document.getElementById("mealRelationArea");
-        const mealRelationSelect = document.getElementById("mealRelationSelect");
-        const isBedtime = this.dataset.timing === "bedtime";
-        mealRelationArea.hidden = isBedtime;
-        mealRelationSelect.value = this.dataset.mealRelation || "";
-        updateMealRelationButtons();
         const [hour, minute] = time.split(":");
 
         setWheelValue(hourWheel, hour);
@@ -181,12 +163,6 @@ document.getElementById("saveBtn").addEventListener("click", function() {
         }
 
         selectedCell.dataset.time = selectedTime;
-        const mealRelationSelect = document.getElementById("mealRelationSelect");
-        if (selectedCell.dataset.timing !== "bedtime" && mealRelationSelect.value) {
-            selectedCell.dataset.mealRelation = mealRelationSelect.value;
-        } else {
-            delete selectedCell.dataset.mealRelation;
-        }
         renderScheduleCell(selectedCell);
 
         hasUnsavedChanges = true;
@@ -200,7 +176,6 @@ document.getElementById("deleteBtn").addEventListener("click", function() {
     if (selectedCell) {
         selectedCell.textContent = "";
         delete selectedCell.dataset.time;
-        delete selectedCell.dataset.mealRelation;
 
         hasUnsavedChanges = true;
     }
@@ -232,9 +207,7 @@ settingBtn.addEventListener("click", async function() {
                 day_of_week: Number(cell.dataset.day),
                 medication_timing: cell.dataset.timing,
                 scheduled_time: cell.dataset.time,
-                meal_relation: cell.dataset.timing === "bedtime"
-                    ? null
-                    : (cell.dataset.mealRelation || null)
+                meal_relation: null
             });
         }
     });
@@ -306,11 +279,6 @@ async function loadSchedules() {
 
                 if (cell && schedule.scheduled_time) {
                     cell.dataset.time = String(schedule.scheduled_time).substring(0, 5);
-                    if (schedule.meal_relation) {
-                        cell.dataset.mealRelation = schedule.meal_relation;
-                    } else {
-                        delete cell.dataset.mealRelation;
-                    }
                     renderScheduleCell(cell);
                 }
             });
@@ -349,20 +317,3 @@ document.getElementById("homeCompleteBtn").addEventListener("click", function() 
     window.location.href = "home.php";
 });
 
-// 食前・食後・食間の選択ボタンを同期
-const mealRelationSelectElement = document.getElementById("mealRelationSelect");
-const mealRelationOptionButtons = document.querySelectorAll(".meal-relation-option");
-
-function updateMealRelationButtons() {
-    mealRelationOptionButtons.forEach(button => {
-        const isSelected = button.dataset.mealValue === mealRelationSelectElement.value;
-        button.setAttribute("aria-pressed", String(isSelected));
-    });
-}
-
-mealRelationOptionButtons.forEach(button => {
-    button.addEventListener("click", function() {
-        mealRelationSelectElement.value = this.dataset.mealValue;
-        updateMealRelationButtons();
-    });
-});
