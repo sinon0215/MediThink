@@ -253,7 +253,7 @@ body {
     color: #ffffff;
     border: none;
     border-radius: 10px;
-    font-size: 22px;
+    /* font-size: 22px; */
     font-weight: bold;
     text-decoration: none;
     cursor: pointer;
@@ -315,6 +315,15 @@ body {
 
 .medium-btn:active {
     transform: translateY(2px);
+}
+
+.game-start-buttons{
+    font-size: 30px;
+    max-width: 100%;
+}
+
+.game-start-buttons .medium-btn{
+    font-size: 30px;
 }
 
 /* ==========================

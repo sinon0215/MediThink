@@ -95,7 +95,7 @@ $random_game = $games[random_int(0, count($games) - 1)];
             </a>
 
             <button type="button" id="not-taken-btn" class="medium-btn not-taken-button">
-                食後（30分後）
+                後で飲む
             </button>
         </div>
     </main>
