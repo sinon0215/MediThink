@@ -19,7 +19,7 @@ $settings_user_key = json_encode((string)$_SESSION['user_id'], JSON_UNESCAPED_UN
     <link rel="stylesheet" href="./css/setting.css">
 </head>
 <body class="home-body">
-    <?php include 'header_home.php'; ?>
+    <?php include 'header.php'; ?>
 
     <main class="main-container-section">
         <section class="notice-settings" aria-labelledby="noticeSettingsTitle">
