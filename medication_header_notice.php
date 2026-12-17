@@ -255,7 +255,7 @@ if ($notice_user_id) {
 
         // ここから下は今までの通常通知
        
-            const matched = schedules.find(item => item.time === hhmm);
+            const matched = schedules.find(item => item.time <= hhmm);
 
             if (!matched) return;   
 
