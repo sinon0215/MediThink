@@ -106,8 +106,48 @@
                 </div>
             </main>
 
-            
-        
+            <section class="medication-image-settings">
+                <h2>お薬の画像設定</h2>
+                <p class="medication-image-description">時間帯ごとに、飲むお薬の画像を登録できます。通知後に「薬を飲む」を押すと、該当する画像が表示されます。</p>
+                <div class="medication-image-grid">
+                    <div class="medication-image-card" data-timing="morning">
+                        <h3>朝のお薬</h3>
+                        <img class="medication-image-preview" alt="朝のお薬の画像" hidden>
+                        <p class="medication-image-status">画像は登録されていません</p>
+                        <label class="medication-image-upload">画像を選択
+                            <input type="file" accept="image/jpeg,image/png,image/gif,image/webp" class="medication-image-input">
+                        </label>
+                        <button type="button" class="medication-image-delete" hidden>画像を削除</button>
+                    </div>
+                    <div class="medication-image-card" data-timing="noon">
+                        <h3>昼のお薬</h3>
+                        <img class="medication-image-preview" alt="昼のお薬の画像" hidden>
+                        <p class="medication-image-status">画像は登録されていません</p>
+                        <label class="medication-image-upload">画像を選択
+                            <input type="file" accept="image/jpeg,image/png,image/gif,image/webp" class="medication-image-input">
+                        </label>
+                        <button type="button" class="medication-image-delete" hidden>画像を削除</button>
+                    </div>
+                    <div class="medication-image-card" data-timing="evening">
+                        <h3>夜のお薬</h3>
+                        <img class="medication-image-preview" alt="夜のお薬の画像" hidden>
+                        <p class="medication-image-status">画像は登録されていません</p>
+                        <label class="medication-image-upload">画像を選択
+                            <input type="file" accept="image/jpeg,image/png,image/gif,image/webp" class="medication-image-input">
+                        </label>
+                        <button type="button" class="medication-image-delete" hidden>画像を削除</button>
+                    </div>
+                    <div class="medication-image-card" data-timing="bedtime">
+                        <h3>寝る前のお薬</h3>
+                        <img class="medication-image-preview" alt="寝る前のお薬の画像" hidden>
+                        <p class="medication-image-status">画像は登録されていません</p>
+                        <label class="medication-image-upload">画像を選択
+                            <input type="file" accept="image/jpeg,image/png,image/gif,image/webp" class="medication-image-input">
+                        </label>
+                        <button type="button" class="medication-image-delete" hidden>画像を削除</button>
+                    </div>
+                </div>
+            </section>
     </div>
 
     
@@ -155,6 +195,7 @@
 </div>
 
     <script src="js/setting_medi.js"></script>
+    <script src="js/medication_images.js"></script>
     <script>
     (() => {
         const resetBtn = document.getElementById('resetMedicationBtn');
