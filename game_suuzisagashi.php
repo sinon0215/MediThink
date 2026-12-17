@@ -155,6 +155,48 @@ shuffle($numbers);
                 gameContainer.appendChild(btn);
             }
 
+            function showMedicationTakenButton() {
+                if (!document.body.classList.contains('game-cleared')) return;
+                if (document.getElementById('medication-taken-btn')) return;
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.id = 'medication-taken-btn';
+                button.className = 'medium-btn';
+                button.textContent = '薬を飲みました';
+                button.style.cssText = 'display:block; width:min(90%,360px); height:64px; margin:24px auto; font-size:20px;';
+                button.addEventListener('click', async () => {
+                    const timingKey = sessionStorage.getItem('medi_notice_triggered_key') || '';
+                    const timing = timingKey.split('_').pop();
+                    if (!['morning', 'noon', 'evening', 'bedtime'].includes(timing)) {
+                        alert('服薬時間帯を特定できません。通知からゲームを開始してください。');
+                        return;
+                    }
+                    button.disabled = true;
+                    button.textContent = '記録しています...';
+                    try {
+                        const response = await fetch('mark_medication_taken.php', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            credentials: 'same-origin',
+                            body: JSON.stringify({ timing })
+                        });
+                        const result = await response.json();
+                        if (!response.ok || !result.ok) throw new Error(result.error || '服薬記録に失敗しました。');
+                        sessionStorage.removeItem('medi_record_mode');
+                        sessionStorage.removeItem('medi_notice_return_url');
+                        sessionStorage.removeItem('medi_reminder_after');
+                        sessionStorage.removeItem('medi_reminder_timing');
+                        window.location.href = 'home.php';
+                    } catch (error) {
+                        alert(error.message || '服薬記録に失敗しました。');
+                        button.disabled = false;
+                        button.textContent = '薬を飲みました';
+                    }
+                });
+                const target = document.querySelector('.game-main-container, .pazul-main');
+                (target || document.body).appendChild(button);
+            }
+
             // ゲーム記録をデータベースに保存
             async function saveGameRecord(clearSec, misses) {
                 try {
@@ -212,6 +254,7 @@ shuffle($numbers);
                                 commentBox.textContent = `${clearSec}秒で完走です！お手つきは${missCount}回でした。`;
                             }
                             showResultButton(clearSec, missCount);
+                            showMedicationTakenButton();
                             saveGameRecord(clearSec, missCount);
                         } else {
                             const nextNum = getCurrentTarget();
