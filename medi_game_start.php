@@ -91,7 +91,7 @@ $random_game = $games[random_int(0, count($games) - 1)];
     <main class="main-container">
         <div class="game-start-buttons">
             <a href="<?= htmlspecialchars($random_game, ENT_QUOTES, 'UTF-8') ?>" class="medium-btn start-button">
-                スタート
+                薬を飲む
             </a>
 
             <button type="button" id="not-taken-btn" class="medium-btn not-taken-button">
