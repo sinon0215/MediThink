@@ -185,7 +185,10 @@
                 }
                 sessionStorage.removeItem('medi_notice_triggered_key');
                 sessionStorage.removeItem('medi_record_mode');
-                alert('今日の服薬・通知判定をリセットしました！');
+                // 30分後の再通知予約も解除
+                sessionStorage.removeItem('medi_reminder_after');
+                sessionStorage.removeItem('medi_reminder_timing');
+                alert('今日の服薬・通知判定・30分後の再通知をリセットしました！');
             } catch (err) {
                 console.error(err);
                 alert('通信エラーが発生しました。');
